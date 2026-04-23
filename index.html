@@ -1,0 +1,1777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Affinity Journeys LLC — CFO Dashboard FY 2025</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  /* AHI-inspired light palette */
+  --bg:#F5F1E8;          /* warm parchment page bg */
+  --s1:#FFFFFF;           /* card white */
+  --s2:#EDE8DC;           /* table header / toolbar bg */
+  --s3:#F9F7F2;           /* very light section bg */
+  --border:#D6CCB8;       /* warm tan border */
+  --bd:rgba(180,160,120,0.28); /* subtle row divider */
+  --gold:#8B7340;         /* AHI bronze-gold — darker for light bg */
+  --goldL:#5E4A20;        /* deep gold for headings */
+  --goldD:rgba(139,115,64,0.10);
+  --cream:#2C2210;        /* MAIN BODY TEXT — dark warm charcoal */
+  --muted:#7A6E58;        /* secondary text */
+  --mdim:#AFA08A;         /* tertiary / dim */
+  --green:#1A7A4A;        /* darker green — legible on white */
+  --gbg:rgba(26,122,74,0.07);
+  --gbr:rgba(26,122,74,0.22);
+  --red:#B83030;
+  --rbg:rgba(184,48,48,0.06);
+  --rbr:rgba(184,48,48,0.22);
+  --amber:#9A620A;
+  --abg:rgba(154,98,10,0.07);
+  --abr:rgba(154,98,10,0.22);
+  --blue:#2B6CB0;
+  --bbg:rgba(43,108,176,0.07);
+  --bbr:rgba(43,108,176,0.22);
+  --purple:#6B4FA0;
+}
+html{font-size:14px}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--cream);min-height:100vh;line-height:1.55}
+.wrap{max-width:1340px;margin:0 auto;padding:0 32px 56px}
+
+/* HEADER — sage green band matching AHI "Regions" section */
+.hdr-band{background:#5C6748;padding:0}
+.hdr{display:flex;justify-content:space-between;align-items:flex-end;padding:28px 0 20px;border-bottom:2px solid var(--gold);margin-bottom:6px}
+.brand{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:400;letter-spacing:.02em;color:#F5F1E8}
+.brand em{color:#E5C870;font-style:normal}
+.brand-sub{font-size:11px;color:rgba(245,241,232,.65);letter-spacing:.1em;text-transform:uppercase;margin-top:5px}
+.hdr-meta{text-align:right;font-size:12px;color:rgba(245,241,232,.6)}
+.hdr-meta strong{display:block;color:#E5C870;font-weight:500;font-size:13px;margin-top:3px}
+.gold-rule{height:2px;background:linear-gradient(90deg,var(--gold) 0%,rgba(139,115,64,.2) 60%,transparent 100%);margin:0 0 24px}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:24px;box-shadow:0 2px 12px rgba(100,80,40,.10)}
+.kpi{background:var(--s1);padding:18px 22px}
+.kpi-l{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px}
+.kpi-v{font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:400;color:var(--cream);line-height:1;margin-bottom:6px}
+.kpi-s{font-size:11px;color:var(--muted)}
+.tabs{display:flex;border-bottom:2px solid var(--border);margin-bottom:24px;flex-wrap:wrap;background:var(--s1);border-radius:10px 10px 0 0;padding:0 8px}
+.tbtn{background:none;border:none;border-bottom:2px solid transparent;padding:12px 16px;font-family:'DM Sans',sans-serif;font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);cursor:pointer;margin-bottom:-2px;transition:all .2s;white-space:nowrap}
+.tbtn:hover{color:var(--goldL)}
+.tbtn.on{color:var(--gold);border-bottom:2px solid var(--gold);font-weight:600}
+.tc{display:none}.tc.on{display:block}
+.card{background:var(--s1);border:1px solid var(--border);border-radius:12px;padding:20px 24px;box-shadow:0 2px 10px rgba(100,80,40,.08)}
+.ctit{font-size:13px;font-weight:600;color:var(--goldL);margin-bottom:4px}
+.csub{font-size:11px;color:var(--muted);margin-bottom:16px}
+.g2{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-bottom:16px}
+.g2e{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:16px}
+.g32{display:grid;grid-template-columns:3fr 2fr;gap:16px;margin-bottom:16px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.tw{overflow-x:auto;border-radius:12px;border:1px solid var(--border);box-shadow:0 2px 10px rgba(100,80,40,.07)}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{padding:10px 14px;text-align:left;font-size:10px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.08em;border-bottom:1px solid var(--border);white-space:nowrap;background:var(--s2)}
+td{padding:10px 14px;color:var(--cream);border-bottom:1px solid var(--bd);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr.alt td{background:#FAFAF7}
+tfoot td{border-top:1px solid var(--border);background:var(--s2);font-weight:600;border-bottom:none;color:var(--goldL)}
+.b{font-size:10px;padding:3px 10px;border-radius:99px;display:inline-block;white-space:nowrap;font-weight:600;letter-spacing:.03em}
+.bc{background:rgba(43,108,176,.1);color:#1A5A99;border:1px solid rgba(43,108,176,.3)}
+.bl{background:rgba(139,115,64,.12);color:#5E4A20;border:1px solid rgba(139,115,64,.35)}
+.bb{background:rgba(26,140,120,.1);color:#0E6B5A;border:1px solid rgba(26,140,120,.3)}
+.bd{background:rgba(184,48,48,.08);color:#8B2020;border:1px solid rgba(184,48,48,.3)}
+.bs{background:rgba(26,122,74,.08);color:#0E6B3C;border:1px solid rgba(26,122,74,.3)}
+.bw{background:rgba(154,98,10,.08);color:#7A4E06;border:1px solid rgba(154,98,10,.3)}
+.bn{background:rgba(120,110,90,.08);color:#5A5040;border:1px solid rgba(120,110,90,.22)}
+.bp{background:rgba(107,79,160,.08);color:#4A2E80;border:1px solid rgba(107,79,160,.25)}
+.bfix{background:rgba(43,108,176,.08);color:#1A5A99;border:1px solid rgba(43,108,176,.28);font-size:9px;padding:2px 7px}
+.bvar{background:rgba(26,122,74,.08);color:#0E6B3C;border:1px solid rgba(26,122,74,.28);font-size:9px;padding:2px 7px}
+.bsem{background:rgba(154,98,10,.08);color:#7A4E06;border:1px solid rgba(154,98,10,.28);font-size:9px;padding:2px 7px}
+.pf{border-radius:10px;padding:12px 14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.pf.g{background:rgba(26,122,74,.06);border:1px solid rgba(26,122,74,.2)}
+.pf.r{background:rgba(184,48,48,.06);border:1px solid rgba(184,48,48,.2)}
+.pf.a{background:rgba(154,98,10,.06);border:1px solid rgba(154,98,10,.2)}
+.pf-n{font-size:13px;font-weight:600;color:var(--cream);margin-bottom:2px}
+.pf-s{font-size:11px;color:var(--muted)}
+.pf-v{font-size:20px;font-weight:600;text-align:right;line-height:1;margin-bottom:2px}
+.pf-d{font-size:11px;text-align:right}
+.mbr{margin-bottom:11px}
+.mbr-l{display:flex;justify-content:space-between;margin-bottom:4px;font-size:12px}
+.bt{height:4px;background:rgba(180,160,120,.3);border-radius:2px;overflow:hidden}
+.bf{height:100%;border-radius:2px}
+.cleg{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:14px;font-size:11px;color:var(--muted)}
+.cleg span{display:flex;align-items:center;gap:5px}
+.sw{width:10px;height:10px;border-radius:2px;flex-shrink:0;display:inline-block}
+.pie-row{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:5px}
+.pie-n{display:flex;align-items:center;gap:6px}
+/* RAG */
+.rag-g{color:var(--green);font-weight:600}
+.rag-a{color:var(--amber);font-weight:600}
+.rag-r{color:var(--red);font-weight:600}
+.rag-dot-g,.dot-g{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:5px}
+.rag-dot-a,.dot-a{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--amber);margin-right:5px}
+.rag-dot-r,.dot-r{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-right:5px}
+/* COSTING */
+.pax-tog,.pax-toggle{display:flex;gap:2px;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:3px;margin-bottom:16px}
+.pax-btn{background:none;border:1px solid transparent;color:var(--muted);font-family:'DM Sans',sans-serif;font-size:11px;font-weight:500;padding:5px 14px;border-radius:6px;cursor:pointer;transition:all .15s}
+.pax-btn.on{background:var(--s1);color:var(--gold);border-color:var(--border);box-shadow:0 1px 4px rgba(100,80,40,.12)}
+.cost-section-hdr{background:var(--s2);padding:8px 14px;font-size:10px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.08em;border-bottom:1px solid var(--border)}
+.formula-tag{font-size:9px;background:rgba(107,79,160,.08);color:#4A2E80;border:1px solid rgba(107,79,160,.25);border-radius:4px;padding:1px 6px;margin-left:4px;font-family:monospace}
+/* TECH / FORMULA CARDS */
+.formula-card{background:var(--s2);border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin-bottom:10px}
+.formula-name{font-size:12px;font-weight:600;color:var(--goldL);margin-bottom:6px}
+.formula-desc{font-size:11px;color:var(--muted);margin-bottom:10px;line-height:1.6}
+.formula-code,.frm-code{background:#F0EDE5;border:1px solid var(--border);border-radius:6px;padding:10px 14px;font-family:monospace;font-size:11px;color:#2D5A3A;line-height:1.7;overflow-x:auto;white-space:pre}
+.use-case,.frm-use{font-size:10px;color:var(--amber);margin-top:8px;padding-top:8px;border-top:1px solid var(--bd)}
+/* FORECAST */
+.sc-tog,.scenario-toggle{display:flex;gap:2px;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:3px;width:fit-content}
+.sc-btn{background:none;border:1px solid transparent;color:var(--muted);font-family:'DM Sans',sans-serif;font-size:11px;font-weight:500;padding:5px 16px;border-radius:6px;cursor:pointer;transition:all .15s}
+.sc-btn.on{background:var(--s1);color:var(--gold);border-color:var(--border);box-shadow:0 1px 4px rgba(100,80,40,.12)}
+/* EXEC SUMMARY */
+.exec-kpi{background:var(--s1);border:1px solid var(--border);border-radius:10px;padding:16px 20px;text-align:center;box-shadow:0 2px 8px rgba(100,80,40,.07)}
+.exec-kpi-l{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px}
+.exec-kpi-v{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:400;color:var(--cream);line-height:1;margin-bottom:5px}
+.insight-card{background:var(--s1);border-left:3px solid var(--gold);border-radius:0 8px 8px 0;padding:12px 16px;margin-bottom:10px;box-shadow:0 1px 6px rgba(100,80,40,.07)}
+.insight-title{font-size:12px;font-weight:600;color:var(--goldL);margin-bottom:4px}
+.insight-body{font-size:12px;color:var(--cream);line-height:1.6}
+.action-card{background:rgba(26,122,74,.05);border-left:3px solid var(--green);border-radius:0 8px 8px 0;padding:12px 16px;margin-bottom:10px}
+.action-title{font-size:12px;font-weight:600;color:var(--green);margin-bottom:4px}
+.risk-card{background:rgba(184,48,48,.05);border-left:3px solid var(--red);border-radius:0 8px 8px 0;padding:12px 16px;margin-bottom:10px}
+.risk-title{font-size:12px;font-weight:600;color:var(--red);margin-bottom:4px}
+/* COST CONTROL */
+.cc-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--s2);border:1px solid var(--border);border-radius:10px;padding:12px 18px;margin-bottom:16px}
+.cc-bar label{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-right:3px;font-weight:600}
+.cc-sel{background:var(--s1);border:1px solid var(--border);color:var(--cream);font-family:'DM Sans',sans-serif;font-size:12px;padding:5px 10px;border-radius:6px;cursor:pointer;outline:none}
+.cc-sep{width:1px;height:24px;background:var(--border);flex-shrink:0}
+.ptog{display:flex;gap:2px;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:3px}
+.pbtn{background:none;border:1px solid transparent;color:var(--muted);font-family:'DM Sans',sans-serif;font-size:11px;font-weight:500;padding:5px 14px;border-radius:6px;cursor:pointer;transition:all .15s}
+.pbtn.on{background:var(--s1);color:var(--gold);border-color:var(--border);box-shadow:0 1px 4px rgba(100,80,40,.12)}
+.cc-note{margin-left:auto;font-size:10px;color:var(--mdim);font-style:italic;white-space:nowrap}
+.ds{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:18px}
+.dc{background:var(--s1);padding:12px 14px}
+.dc-n{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin-bottom:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.dc-v{font-size:18px;font-weight:600;color:var(--cream);line-height:1;margin-bottom:6px;font-family:'Cormorant Garamond',serif}
+.dc-b{display:flex;gap:4px;flex-wrap:wrap}
+.db,.db-badge{font-size:9px;padding:2px 7px;border-radius:99px;font-weight:600;white-space:nowrap;letter-spacing:.02em}
+.db.fav,.db-badge.fav{background:rgba(26,122,74,.08);color:#0E6B3C;border:1px solid rgba(26,122,74,.25)}
+.db.unf,.db-badge.unf{background:rgba(184,48,48,.08);color:#8B2020;border:1px solid rgba(184,48,48,.25)}
+.db.neu,.db-badge.neu{background:rgba(120,110,90,.08);color:#5A5040;border:1px solid rgba(120,110,90,.22)}
+/* COST CONTROL WATERFALL */
+.zb{border:1px solid var(--border);border-radius:12px;overflow:hidden;box-shadow:0 2px 10px rgba(100,80,40,.07);background:var(--s1)}
+.zh{display:grid;grid-template-columns:52px 190px 1fr 1fr 80px 80px 80px;align-items:center;background:var(--s2);border-bottom:1px solid var(--border)}
+.zh-c{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;padding:11px 10px;white-space:nowrap;font-weight:600}
+.zh-c.bar{text-align:center;border-left:1px solid var(--bd)}
+.zh-c.num{text-align:right;border-left:1px solid var(--bd)}
+.zr{display:grid;grid-template-columns:52px 190px 1fr 1fr 80px 80px 80px;align-items:center;border-bottom:1px solid var(--bd);min-height:42px}
+.zr:last-child{border-bottom:none}
+.zr:hover{background:#FAFAF5}
+.zr.alt{background:#FAFAF7}
+.zr.tot{background:var(--s2);border-top:1px solid var(--border)}
+.za{font-size:10px;color:var(--mdim);padding:8px 6px 8px 14px;letter-spacing:.04em}
+.zn{font-size:12.5px;color:var(--cream);padding:8px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zbc{padding:6px 8px;border-left:1px solid var(--bd)}
+.bci{position:relative;height:22px;display:flex;align-items:center}
+.zero-l{position:absolute;left:50%;width:1px;height:14px;background:rgba(160,140,100,.45);z-index:2}
+.blbl{position:absolute;font-size:10px;font-weight:600;z-index:3;white-space:nowrap;top:50%;transform:translateY(-50%)}
+.blbl.lft{right:calc(50% + 4px);color:#1A7A4A}
+.blbl.rgt{left:calc(50% + 4px);color:#B83030}
+.bpos{position:absolute;left:50%;height:10px;top:50%;transform:translateY(-50%);border-radius:0 3px 3px 0;background:#B83030;opacity:.75;z-index:1}
+.bneg{position:absolute;height:10px;top:50%;transform:translateY(-50%);border-radius:3px 0 0 3px;background:#1A7A4A;opacity:.75;z-index:1;right:50%}
+.znum{font-size:12px;padding:8px 12px 8px 6px;text-align:right;border-left:1px solid var(--bd);font-variant-numeric:tabular-nums;white-space:nowrap}
+.znum.ac{color:var(--cream);font-weight:600}
+.znum.py{color:var(--muted)}
+.znum.pm{color:var(--mdim)}
+.zleg{display:flex;gap:20px;padding:10px 18px;background:var(--s2);border-top:1px solid var(--border);font-size:10px;color:var(--muted);align-items:center;flex-wrap:wrap}
+.zli{display:flex;align-items:center;gap:6px}
+.zls{width:12px;height:8px;border-radius:2px;flex-shrink:0}
+/* DATABASE TAB */
+.dbs{display:none}.dbs.on{display:block}
+.frm-card{background:var(--s1);border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin-bottom:12px;box-shadow:0 1px 6px rgba(100,80,40,.06)}
+.frm-name{font-size:12px;font-weight:600;color:var(--goldL);margin-bottom:5px}
+.frm-desc{font-size:11px;color:var(--muted);margin-bottom:10px;line-height:1.6}
+.ct-fixed{background:rgba(43,108,176,.08);color:#1A5A99;border:1px solid rgba(43,108,176,.28);font-size:9px;padding:2px 7px;border-radius:99px;font-weight:600}
+.ct-var{background:rgba(26,122,74,.08);color:#0E6B3C;border:1px solid rgba(26,122,74,.28);font-size:9px;padding:2px 7px;border-radius:99px;font-weight:600}
+.ct-semi{background:rgba(154,98,10,.08);color:#7A4E06;border:1px solid rgba(154,98,10,.28);font-size:9px;padding:2px 7px;border-radius:99px;font-weight:600}
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:var(--s2)}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+
+/* JOURNEY COSTING — grid rows */
+.cost-hdr{display:grid;grid-template-columns:200px 110px 110px 90px 220px 90px;padding:10px 14px;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;font-weight:600;background:var(--s2);border-bottom:1px solid var(--border)}
+.cost-row{display:grid;grid-template-columns:200px 110px 110px 90px 220px 90px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--bd);font-size:12.5px;background:var(--s1)}
+.cost-row:hover{background:#FAFAF5}
+.cost-row.alt{background:#FAFAF7}
+.cost-row.total{background:var(--s2);border-top:2px solid var(--border);font-weight:600}
+</style>
+</head>
+<body>
+<div style="background:#5C6748;padding:0 32px">
+<div style="max-width:1340px;margin:0 auto">
+<div class="hdr">
+  <div>
+    <div class="brand">Affinity Journeys <em>LLC</em></div>
+    <div class="brand-sub">CFO Financial Dashboard &nbsp;·&nbsp; FY 2025 &nbsp;·&nbsp; Prepared by Daniel Dantes</div>
+  </div>
+  <div class="hdr-meta">Reporting period<strong>Jan – Dec 2025 &nbsp;·&nbsp; All figures USD</strong></div>
+</div>
+</div>
+</div>
+<div class="wrap">
+<div style="height:20px"></div>
+<div class="gold-rule"></div>
+
+<div class="kpi-grid">
+  <div class="kpi"><div class="kpi-l">Total Revenue YTD</div><div class="kpi-v">$1.90M</div><div class="kpi-s">$1.42M budgeted &nbsp;·&nbsp; <span style="color:var(--green)">+$480K</span></div></div>
+  <div class="kpi"><div class="kpi-l">Portfolio Gross Margin</div><div class="kpi-v">24.3%</div><div class="kpi-s" style="color:var(--red)">−0.8% vs. 25.1% plan</div></div>
+  <div class="kpi"><div class="kpi-l">Total Departures · FY 2025</div><div class="kpi-v">8</div><div class="kpi-s">154 passengers carried</div></div>
+  <div class="kpi"><div class="kpi-l">Avg Occupancy Rate</div><div class="kpi-v">90.1%</div><div class="kpi-s" style="color:var(--green)">154 / 171 seats filled</div></div>
+</div>
+
+<div class="tabs">
+  <button class="tbtn on" onclick="sw('exec',this)">Executive Summary</button>
+  <button class="tbtn" onclick="sw('ov',this)">Overview</button>
+  <button class="tbtn" onclick="sw('pl',this)">Journey P&amp;L</button>
+  <button class="tbtn" onclick="sw('costing',this)">Journey Costing</button>
+  <button class="tbtn" onclick="sw('va',this)">Cost Variance</button>
+  <button class="tbtn" onclick="sw('be',this)">Break-Even</button>
+  <button class="tbtn" onclick="sw('cc',this)">Cost Control</button>
+  <button class="tbtn" onclick="sw('forecast',this)">Rolling Forecast</button>
+  <button class="tbtn" onclick="sw('db',this)">Database</button>
+</div>
+
+<!-- ====== EXECUTIVE SUMMARY ====== -->
+<div id="t-exec" class="tc on">
+  <div class="g4" style="margin-bottom:20px">
+    <div class="exec-kpi"><div class="exec-kpi-l">Portfolio Revenue</div><div class="exec-kpi-v">$1.90M</div><div class="exec-kpi-s" style="color:var(--green)">+$480K vs budget</div></div>
+    <div class="exec-kpi"><div class="exec-kpi-l">Gross Margin</div><div class="exec-kpi-v">24.3%</div><div class="exec-kpi-s" style="color:var(--red)">−0.8% vs plan</div></div>
+    <div class="exec-kpi"><div class="exec-kpi-l">Actual vs Budget Cost</div><div class="exec-kpi-v">+$15.5K</div><div class="exec-kpi-s" style="color:var(--red)">Over budget</div></div>
+    <div class="exec-kpi"><div class="exec-kpi-l">Departures On Track</div><div class="exec-kpi-v">5 / 8</div><div class="exec-kpi-s" style="color:var(--amber)">3 require review</div></div>
+  </div>
+  <div class="g32" style="margin-bottom:16px">
+    <div>
+      <div class="card" style="margin-bottom:14px">
+        <div class="ctit" style="margin-bottom:14px">Key insights · FY 2025</div>
+        <div class="insight-card"><div class="insight-title">Revenue outperformed budget by $480K</div><div class="insight-body">All 8 departures confirmed and completed. Average occupancy of 90.1% exceeded the 85% planning assumption — driven by strong institutional partner enrollment from alumni associations and museum programs.</div></div>
+        <div class="risk-card"><div class="risk-title">Bhutan &amp; Nepal — critical margin miss (−5.8% vs plan)</div><div class="risk-body">The Bhutanese government increased the Sustainable Development Fee mid-year creating an unforecasted $12,000 cost overrun. Departure ran at only 14 of 18 target pax, amplifying per-person fixed cost burden. Recommend SDF sensitivity buffer in all future Asia land pricing models.</div></div>
+        <div class="risk-card"><div class="risk-title">Dalmatian Coast charter minimum triggered (−3.6% vs plan)</div><div class="risk-body">Cruise charter minimum guarantee was activated when cabin fill rate fell below contracted threshold, adding $8,000 in unbudgeted cost. Cruise contract terms require review before FY 2026 pricing is finalized.</div></div>
+        <div class="action-card"><div class="action-title">Recommended action — FY 2026 pricing adjustments</div><div class="action-body">Build 3–5% contingency buffer into all Asia land departures. Add SDF line item to master rate table with FX sensitivity toggle. Renegotiate Dalmatian Coast charter minimum or reprice departure by $400 per person to restore target margin.</div></div>
+      </div>
+    </div>
+    <div>
+      <div class="card" style="margin-bottom:14px">
+        <div class="ctit" style="margin-bottom:14px">Departure RAG status</div>
+        <div id="exec-rag"></div>
+      </div>
+      <div class="card">
+        <div class="ctit" style="margin-bottom:4px">Margin by product type</div>
+        <div style="font-size:11px;color:var(--muted);margin-bottom:12px">Margin dollars by product type — Portfolio total: $460,900</div>
+        <div style="position:relative;height:160px"><canvas id="cExecPie" role="img" aria-label="Margin by product type."></canvas></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== OVERVIEW ====== -->
+<div id="t-ov" class="tc">
+  <div class="g2">
+    <div class="card">
+      <div class="ctit">Revenue and gross margin by departure</div>
+      <div class="csub">Bars = revenue &amp; actual cost · Lines = actual vs. budgeted margin %</div>
+      <div class="cleg">
+        <span><span class="sw" style="background:#C8982A"></span>Revenue</span>
+        <span><span class="sw" style="background:#4A8FD8;opacity:.7"></span>Actual cost</span>
+        <span><span class="sw" style="background:#2EC98A"></span>Actual margin %</span>
+        <span><span class="sw" style="background:#7090AA;opacity:.6"></span>Budget margin %</span>
+      </div>
+      <div style="position:relative;height:280px"><canvas id="cOv" role="img" aria-label="Revenue and margin chart."></canvas></div>
+    </div>
+    <div class="card">
+      <div class="ctit">Cost category mix</div>
+      <div class="csub">Portfolio total · $1.44M actual costs</div>
+      <div style="position:relative;height:175px"><canvas id="cPie" role="img" aria-label="Cost breakdown."></canvas></div>
+      <div id="pie-leg" style="margin-top:10px"></div>
+    </div>
+  </div>
+  <div class="g2e">
+    <div class="card">
+      <div class="ctit" style="margin-bottom:14px">Top margin performers</div>
+      <div class="pf g"><div><div class="pf-n">Imperial Japan</div><div class="pf-s">Land · Apr · 18 pax</div></div><div><div class="pf-v" style="color:var(--green)">28.1%</div><div class="pf-d" style="color:var(--green)">+2.4% vs plan</div></div></div>
+      <div class="pf g"><div><div class="pf-n">Morocco Unveiled</div><div class="pf-s">Land · Sep · 18 pax</div></div><div><div class="pf-v" style="color:var(--green)">27.2%</div><div class="pf-d" style="color:var(--green)">+2.0% vs plan</div></div></div>
+      <div class="pf g"><div><div class="pf-n">Amalfi &amp; Sicily</div><div class="pf-s">Land · Nov · 22 pax</div></div><div><div class="pf-v" style="color:var(--green)">26.9%</div><div class="pf-d" style="color:var(--green)">+1.4% vs plan</div></div></div>
+    </div>
+    <div class="card">
+      <div class="ctit" style="margin-bottom:14px">Margin misses requiring review</div>
+      <div class="pf r"><div><div class="pf-n">Bhutan &amp; Nepal</div><div class="pf-s">Land · Oct · 14 pax</div></div><div><div class="pf-v" style="color:var(--red)">18.4%</div><div class="pf-d" style="color:var(--red)">−5.8% vs plan</div></div></div>
+      <div class="pf r"><div><div class="pf-n">Dalmatian Coast</div><div class="pf-s">Land+Cruise · May · 20 pax</div></div><div><div class="pf-v" style="color:var(--red)">21.4%</div><div class="pf-d" style="color:var(--red)">−3.6% vs plan</div></div></div>
+      <div class="pf a"><div><div class="pf-n">Norwegian Fjords</div><div class="pf-s">River Cruise · Jul · 24 pax</div></div><div><div class="pf-v" style="color:var(--amber)">23.4%</div><div class="pf-d" style="color:var(--red)">−2.5% vs plan</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== JOURNEY P&L ====== -->
+<div id="t-pl" class="tc">
+  <div class="tw">
+    <table>
+      <thead><tr><th>Journey</th><th>Type</th><th>Pax</th><th>Revenue</th><th>Budget cost</th><th>Actual cost</th><th>$ Variance</th><th>Gross margin</th><th>vs Plan</th><th>Status</th><th>Commentary</th></tr></thead>
+      <tbody id="pl-body"></tbody>
+      <tfoot><tr><td colspan="3" style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em">Portfolio total · FY 2025</td><td>$1.90M</td><td style="color:var(--muted)">$1.42M</td><td>$1.44M</td><td style="color:var(--red)">+$15.5K</td><td style="color:var(--amber)">24.3%</td><td style="color:var(--red)">−0.8%</td><td></td><td></td></tr></tfoot>
+    </table>
+  </div>
+</div>
+
+<!-- ====== JOURNEY COSTING ====== -->
+<div id="t-costing" class="tc">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:12px">
+    <div>
+      <div style="font-size:13px;font-weight:500;color:var(--cream);margin-bottom:4px">Journey Costing Model — Interactive Template</div>
+      <div style="font-size:11px;color:var(--muted)">Select pax level to see per-person cost, selling price, and margin impact. Formula logic shown inline.</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+      <div>
+        <label style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:4px">Journey</label>
+        <select id="cs-journey" class="cc-sel" onchange="renderCosting()">
+          <option value="0">Treasures of the Danube</option>
+          <option value="1">Imperial Japan</option>
+          <option value="2">Dalmatian Coast</option>
+          <option value="3">Peru: Inca Highlands</option>
+          <option value="4">Norwegian Fjords</option>
+          <option value="5">Morocco Unveiled</option>
+          <option value="6">Bhutan &amp; Nepal</option>
+          <option value="7">Amalfi &amp; Sicily</option>
+        </select>
+      </div>
+      <div>
+        <label style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:4px">Target margin %</label>
+        <select id="cs-margin" class="cc-sel" onchange="renderCosting()">
+          <option value="20">20%</option>
+          <option value="22">22%</option>
+          <option value="25" selected>25%</option>
+          <option value="27">27%</option>
+          <option value="30">30%</option>
+        </select>
+      </div>
+    </div>
+  </div>
+  <div class="pax-toggle" id="pax-toggle">
+    <button class="pax-btn" onclick="setPax(16,this)">16 pax</button>
+    <button class="pax-btn" onclick="setPax(18,this)">18 pax</button>
+    <button class="pax-btn on" onclick="setPax(20,this)">20 pax</button>
+    <button class="pax-btn" onclick="setPax(22,this)">22 pax</button>
+    <button class="pax-btn" onclick="setPax(24,this)">24 pax</button>
+  </div>
+  <div class="tw" id="costing-table"></div>
+  <div style="margin-top:16px">
+    <div style="font-size:11px;color:var(--muted);margin-bottom:10px;font-weight:500;text-transform:uppercase;letter-spacing:.08em">Sensitivity Analysis — Per-person cost and margin at all occupancy levels</div>
+    <div style="position:relative;height:220px"><canvas id="cSensitivity" role="img" aria-label="Sensitivity analysis chart."></canvas></div>
+  </div>
+</div>
+
+<!-- ====== COST VARIANCE ====== -->
+<div id="t-va" class="tc">
+  <div class="g32">
+    <div class="card">
+      <div class="ctit">Budget vs. actual cost by departure</div>
+      <div class="csub">Unfavorable = actual exceeds budget</div>
+      <div class="cleg"><span><span class="sw" style="background:#7090AA;opacity:.55"></span>Budget</span><span><span class="sw" style="background:#C8982A"></span>Actual</span></div>
+      <div style="position:relative;height:240px"><canvas id="cVar" role="img" aria-label="Budget vs actual."></canvas></div>
+    </div>
+    <div class="card">
+      <div class="ctit" style="margin-bottom:16px">Variance by departure</div>
+      <div id="var-bars"></div>
+    </div>
+  </div>
+  <div class="tw">
+    <div style="padding:14px 20px;border-bottom:1px solid var(--border);background:var(--s1)"><span style="font-size:13px;font-weight:500">Cost variance detail — notable line items with commentary</span></div>
+    <table>
+      <thead><tr><th>Departure</th><th>Line item</th><th>Budget</th><th>Actual</th><th>$ Variance</th><th>Root cause</th><th>Forward action</th><th>Flag</th></tr></thead>
+      <tbody id="var-body"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ====== BREAK-EVEN ====== -->
+<div id="t-be" class="tc">
+  <div class="card" style="margin-bottom:16px">
+    <div class="ctit">Break-even vs. actual occupancy</div>
+    <div class="csub">Red = minimum break-even pax · Gold = actual passengers · Gray = target capacity</div>
+    <div class="cleg">
+      <span><span class="sw" style="background:#E55252;opacity:.8"></span>Break-even pax</span>
+      <span><span class="sw" style="background:#C8982A"></span>Actual pax</span>
+      <span><span class="sw" style="background:#7090AA;opacity:.4"></span>Target pax</span>
+    </div>
+    <div style="position:relative;height:220px"><canvas id="cBE" role="img" aria-label="Break-even."></canvas></div>
+  </div>
+  <div class="tw">
+    <table>
+      <thead><tr><th>Journey</th><th>Price/pax</th><th>Fixed costs</th><th>Var cost/pax</th><th>Break-even pax</th><th>Actual pax</th><th>Target pax</th><th>Buffer</th><th>Gross margin</th><th>Risk</th></tr></thead>
+      <tbody id="be-body"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ====== COST CONTROL ====== -->
+<div id="t-cc" class="tc">
+  <div class="cc-bar">
+    <label>Journey</label>
+    <select class="cc-sel" id="cc-jrn">
+      <option value="ALL">All journeys</option>
+      <option value="LAND">Land only</option>
+      <option value="CRUISE">Cruise &amp; River</option>
+    </select>
+    <div class="cc-sep"></div>
+    <label>Month</label>
+    <select class="cc-sel" id="cc-mo">
+      <option value="2">Mar 2025 — Danube</option>
+      <option value="3">Apr 2025 — Japan</option>
+      <option value="4">May 2025 — Dalmatia</option>
+      <option value="5">Jun 2025 — Peru</option>
+      <option value="6">Jul 2025 — Fjords</option>
+      <option value="7">Aug 2025 — Admin</option>
+      <option value="8" selected>Sep 2025 — Morocco</option>
+      <option value="9">Oct 2025 — Bhutan</option>
+      <option value="10">Nov 2025 — Amalfi</option>
+    </select>
+    <div class="cc-sep"></div>
+    <div class="ptog">
+      <button class="pbtn on" id="pb-mtd" onclick="setPrd('MTD')">MTD</button>
+      <button class="pbtn" id="pb-ytd" onclick="setPrd('YTD')">YTD</button>
+      <button class="pbtn" id="pb-fy" onclick="setPrd('FY')">FY</button>
+    </div>
+    <span class="cc-note" id="cc-lbl">Month-to-date · Sep 2025 vs Aug 2025 (ΔPM) &amp; Sep 2024 (ΔPY)</span>
+  </div>
+  <div class="ds" id="cc-depts"></div>
+  <div class="zb">
+    <div class="zh">
+      <div class="zh-c" style="padding-left:14px">Acc</div>
+      <div class="zh-c">GL Account</div>
+      <div class="zh-c bar">ΔPM — vs prior month</div>
+      <div class="zh-c bar">ΔPY — vs prior year</div>
+      <div class="zh-c num">AC</div>
+      <div class="zh-c num">PY</div>
+      <div class="zh-c num">PM</div>
+    </div>
+    <div id="zb-rows"></div>
+    <div class="zleg">
+      <span style="font-weight:500;color:var(--cream);margin-right:4px">Legend:</span>
+      <span class="zli"><span class="zls" style="background:#2EC98A"></span>Favorable — cost decreased</span>
+      <span class="zli"><span class="zls" style="background:#E55252"></span>Unfavorable — cost increased</span>
+      <span style="margin-left:auto;color:var(--mdim)">AC = Actual · PY = Prior Year · PM = Prior Month</span>
+    </div>
+  </div>
+</div>
+
+<!-- ====== ROLLING FORECAST ====== -->
+<div id="t-forecast" class="tc">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:12px">
+    <div>
+      <div style="font-size:13px;font-weight:500;color:var(--cream);margin-bottom:4px">Rolling Forecast — FY 2025 Full Year View</div>
+      <div style="font-size:11px;color:var(--muted)"><span class="actual-dot"></span>Actual through Nov 2025 &nbsp;·&nbsp; <span class="forecast-dot"></span>Forecast remaining</div>
+    </div>
+    <div class="scenario-toggle">
+      <button class="sc-btn on" id="sc-base" onclick="setScenario('base')">Base case</button>
+      <button class="sc-btn" id="sc-up" onclick="setScenario('up')">Upside</button>
+      <button class="sc-btn" id="sc-down" onclick="setScenario('down')">Downside</button>
+    </div>
+  </div>
+  <div class="g3" style="margin-bottom:16px">
+    <div class="card"><div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px">Full Year Revenue</div><div style="font-family:'Cormorant Garamond',serif;font-size:30px;color:var(--cream)" id="fc-rev">$1.90M</div><div style="font-size:11px;color:var(--muted);margin-top:4px" id="fc-rev-s">vs $1.72M budget</div></div>
+    <div class="card"><div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px">Full Year Margin</div><div style="font-family:'Cormorant Garamond',serif;font-size:30px;color:var(--cream)" id="fc-margin">24.3%</div><div style="font-size:11px;color:var(--muted);margin-top:4px" id="fc-margin-s">vs 25.1% plan</div></div>
+    <div class="card"><div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px">Occupancy sensitivity</div><div style="font-family:'Cormorant Garamond',serif;font-size:30px;color:var(--cream)">−1.2%</div><div style="font-size:11px;color:var(--muted);margin-top:4px">Margin impact per 10% occ. drop</div></div>
+  </div>
+  <div class="card" style="margin-bottom:16px">
+    <div class="ctit">Monthly revenue and margin forecast</div>
+    <div class="csub" id="forecast-sub">Base case — actuals through Nov, Dec projected at trend</div>
+    <div style="position:relative;height:240px"><canvas id="cForecast" role="img" aria-label="Rolling forecast chart."></canvas></div>
+  </div>
+  <div class="tw">
+    <div style="padding:12px 20px;border-bottom:1px solid var(--border);background:var(--s1);display:flex;justify-content:space-between;align-items:center">
+      <span style="font-size:13px;font-weight:500">Departure-level forecast detail</span>
+      <span style="font-size:11px;color:var(--muted)" id="scenario-label">Scenario: Base case</span>
+    </div>
+    <table>
+      <thead><tr><th>Journey</th><th>Departure</th><th>Type</th><th>Budget rev</th><th>Forecast rev</th><th>Budget margin</th><th>Forecast margin</th><th>Variance</th><th>Confidence</th></tr></thead>
+      <tbody id="forecast-body"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ====== TECHNICAL ARCHITECTURE ====== -->
+<div id="t-db" class="tc">
+
+  <!-- DB sub-nav -->
+  <div style="display:flex;gap:2px;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:3px;width:fit-content;margin-bottom:20px;flex-wrap:wrap">
+    <button class="pbtn on" id="dbs-jm"  onclick="dbsw('jm',this)">Journey Master</button>
+    <button class="pbtn"    id="dbs-bud" onclick="dbsw('bud',this)">Budget vs Actual</button>
+    <button class="pbtn"    id="dbs-act" onclick="dbsw('act',this)">Notable Variances</button>
+    <button class="pbtn"    id="dbs-rev" onclick="dbsw('rev',this)">Revenue P&amp;L</button>
+    <button class="pbtn"    id="dbs-fx"  onclick="dbsw('fx',this)">FX Rates</button>
+    <button class="pbtn"    id="dbs-aud" onclick="dbsw('aud',this)">Audit Trail</button>
+    <button class="pbtn"    id="dbs-frm" onclick="dbsw('frm',this)">Formula Guide</button>
+  </div>
+
+  <!-- ── JOURNEY MASTER ── -->
+  <div id="db-jm" class="dbs on">
+    <div style="font-size:11px;color:var(--muted);margin-bottom:12px">dim_Journey · One row per departure · Source: Product Management module · <span style="color:var(--goldL)">Primary key: JourneyCode</span></div>
+    <div class="tw"><table>
+      <thead><tr><th>JourneyCode</th><th>JourneyName</th><th>Type</th><th>Region</th><th>Month</th><th>Target Pax</th><th>Actual Pax</th><th>Price/Pax</th><th>Baseline Pax</th><th>Break-Even Pax</th><th>Partner Org</th><th>Status</th></tr></thead>
+      <tbody id="db-jm-body"></tbody>
+    </table></div>
+  </div>
+
+  <!-- ── BUDGET DETAIL ── -->
+  <div id="db-bud" class="dbs">
+    <div style="font-size:11px;color:var(--muted);margin-bottom:12px">Budget vs Actual by cost category · Source: Same J[] array driving all dashboard tabs · Budget distributed proportionally from J[].bu · <span style="color:var(--goldL)">Totals match Journey P&amp;L tab exactly</span></div>
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+      <label style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em">Filter journey:</label>
+      <select class="cc-sel" id="db-bud-filter" onchange="renderDBBudget()">
+        <option value="ALL">All journeys</option>
+        <option value="AJ-2025-001">Danube</option>
+        <option value="AJ-2025-002">Japan</option>
+        <option value="AJ-2025-003">Dalmatia</option>
+        <option value="AJ-2025-004">Peru</option>
+        <option value="AJ-2025-005">Fjords</option>
+        <option value="AJ-2025-006">Morocco</option>
+        <option value="AJ-2025-007">Bhutan</option>
+        <option value="AJ-2025-008">Amalfi</option>
+      </select>
+    </div>
+    <div class="tw"><table>
+      <thead><tr><th>Cost Category</th><th>Budget Amount</th><th>Actual Amount</th><th>Variance $</th><th>Variance %</th><th>Flag</th></tr></thead>
+      <tbody id="db-bud-body"></tbody>
+    </table></div>
+  </div>
+
+  <!-- ── ACTUAL INVOICES ── -->
+  <div id="db-act" class="dbs">
+    <div style="font-size:11px;color:var(--muted);margin-bottom:12px">Notable cost variances · Source: J[].vs — same data driving the Cost Variance tab · <span style="color:var(--green)">Green = favorable (under budget)</span> &nbsp;·&nbsp; <span style="color:var(--red)">Red = unfavorable (over budget)</span></div>
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+      <label style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em">Filter journey:</label>
+      <select class="cc-sel" id="db-act-filter" onchange="renderDBActuals()">
+        <option value="ALL">All journeys</option>
+        <option value="AJ-2025-001">Danube</option>
+        <option value="AJ-2025-002">Japan</option>
+        <option value="AJ-2025-003">Dalmatia</option>
+        <option value="AJ-2025-004">Peru</option>
+        <option value="AJ-2025-005">Fjords</option>
+        <option value="AJ-2025-006">Morocco</option>
+        <option value="AJ-2025-007">Bhutan</option>
+        <option value="AJ-2025-008">Amalfi</option>
+      </select>
+    </div>
+    <div class="tw"><table>
+      <thead><tr><th>Line Item</th><th>Budget</th><th>Actual</th><th>Variance $</th><th>Variance %</th><th>Flag</th><th>Root Cause</th></tr></thead>
+      <tbody id="db-act-body"></tbody>
+    </table></div>
+  </div>
+
+  <!-- ── REVENUE P&L ── -->
+  <div id="db-rev" class="dbs">
+    <div style="font-size:11px;color:var(--muted);margin-bottom:12px">fact_Revenue · Departure-level P&amp;L · All calculations derived from budget and actual cost tables · <span style="color:var(--goldL)">Formula: Gross Margin % = (Revenue − Actual Cost) ÷ Revenue</span></div>
+    <div class="tw"><table>
+      <thead><tr><th>JourneyCode</th><th>Journey</th><th>Type</th><th>Pax Act/Tgt</th><th>Revenue</th><th>Budget Cost</th><th>Actual Cost</th><th>Cost Variance</th><th>Budget Margin</th><th>Actual Margin</th><th>Margin Δ vs Plan</th><th>Rev/Pax</th><th>Cost/Pax</th><th>Status</th></tr></thead>
+      <tbody id="db-rev-body"></tbody>
+      <tfoot id="db-rev-foot"></tfoot>
+    </table></div>
+  </div>
+
+  <!-- ── FX RATES ── -->
+  <div id="db-fx" class="dbs">
+    <div style="font-size:11px;color:var(--muted);margin-bottom:12px">dim_FX · Exchange rates by currency and month · Source: Treasury / Bloomberg · Used in XLOOKUP for FX impact calculations</div>
+    <div class="tw"><table>
+      <thead><tr><th>Currency</th><th>Currency Name</th><th>FX Month</th><th>Budget Rate (per USD)</th><th>Actual Rate (per USD)</th><th>Variance</th><th>Direction</th><th>Impact on Costs</th><th>Affected Journey</th></tr></thead>
+      <tbody id="db-fx-body"></tbody>
+    </table></div>
+  </div>
+
+  <!-- ── AUDIT TRAIL ── -->
+  <div id="db-aud" class="dbs">
+    <div style="font-size:11px;color:var(--muted);margin-bottom:12px">tbl_AuditTrail · Every cost model change logged with timestamp · Required for Controller sign-off · <span style="color:var(--red)">Red = critical impact on margin</span></div>
+    <div class="tw"><table>
+      <thead><tr><th>ChangeID</th><th>Timestamp</th><th>Changed By</th><th>Journey</th><th>Category</th><th>Field Changed</th><th>Old Value</th><th>New Value</th><th>Change Type</th><th>Margin Impact $</th><th>Margin Impact pts</th><th>Approved By</th><th>Reason</th></tr></thead>
+      <tbody id="db-aud-body"></tbody>
+    </table></div>
+  </div>
+
+  <!-- ── FORMULA GUIDE ── -->
+  <div id="db-frm" class="dbs">
+    <div style="font-size:11px;color:var(--muted);margin-bottom:16px">How every number in this dashboard is calculated · Excel formulas and DAX measures · <span style="color:var(--goldL)">Sourced from 02_Budget_CostDetail and 05_Actual_Invoices</span></div>
+    <div id="db-frm-content"></div>
+  </div>
+
+</div><!-- end database tab -->
+</div><!-- end wrap -->
+
+<script>
+const J=[
+  {id:1,n:"Treasures of the Danube",s:"Danube",t:"River Cruise",r:"Europe",m:"Mar",px:22,tg:24,be:17,pr:12400,rv:272800,bu:208000,ac:212400,bm:25.0,fixedCost:168000,varCost:2020,cats:{Hotels:38000,Cruise:72000,Guides:18000,Transport:14000,Meals:24000,Entrances:9800,Gratuities:6600,Director:16000,Overhead:14000},commentary:"Peak season hotel surcharge in Vienna (+$4,400) and revised EU port fee (+$800) offset by meal savings from group menu negotiation.",action:"Renegotiate Vienna hotel contract for FY2026 before peak season pricing locks.",vs:[{i:"Hotel upgrade (Vienna)",b:38000,a:42400,nt:"Peak season surcharge",act:"Renegotiate before FY2026"},{i:"Port charges",b:8400,a:9200,nt:"New EU regulatory fee",act:"Build into base rate for FY2026"},{i:"Meals",b:24000,a:22800,nt:"Group menu negotiation saving",act:"Apply same template to similar departures"},{i:"Guides",b:18000,a:17200,nt:"Contract renegotiated",act:"Lock rate for FY2026"}]},
+  {id:2,n:"Imperial Japan",s:"Japan",t:"Land",r:"Asia",m:"Apr",px:18,tg:20,be:14,pr:14800,rv:266400,bu:198000,ac:191500,bm:25.7,fixedCost:158000,varCost:1860,cats:{Hotels:52000,Cruise:0,Guides:28000,Transport:18000,Meals:26000,Entrances:14000,Gratuities:5400,Director:18000,Overhead:30100},commentary:"Favorable FX movement on JPY/USD and off-season hotel rates drove $6,500 cost savings. Best-performing departure FY2025.",action:"Use Japan contract structure as template for future Asia land programs.",vs:[{i:"Local guides",b:28000,a:24500,nt:"Contract renegotiated",act:"Lock 3-year rate with same provider"},{i:"Hotels",b:52000,a:49800,nt:"Off-season rates applied",act:"Align future departures to off-season window"},{i:"Entrance fees",b:14000,a:15200,nt:"New museum pricing effective Apr",act:"Update rate table for FY2026 costing"}]},
+  {id:3,n:"Dalmatian Coast",s:"Dalmatia",t:"Land+Cruise",r:"Europe",m:"May",px:20,tg:22,be:16,pr:11200,rv:224000,bu:168000,ac:176000,bm:25.0,fixedCost:142000,varCost:1700,cats:{Hotels:34000,Cruise:58000,Guides:16000,Transport:12000,Meals:20000,Entrances:8000,Gratuities:5200,Director:14000,Overhead:8800},commentary:"Charter minimum guarantee triggered at 20 pax vs 22 contracted threshold — added $8,000 unbudgeted cost. Largest single margin driver for FY2025 underperformance.",action:"Renegotiate charter terms to lower minimum guarantee threshold or reprice by $400/pax for FY2026.",vs:[{i:"Cruise min. guarantee",b:58000,a:66000,nt:"Charter min triggered at 20 pax",act:"Reprice departure by $400/pax or renegotiate minimum"},{i:"Meals",b:20000,a:18400,nt:"Local supplier saving",act:"Apply same supplier for FY2026"},{i:"Tour director",b:14000,a:13600,nt:"Slightly under budget",act:"No action needed"}]},
+  {id:4,n:"Peru: Inca Highlands",s:"Peru",t:"Land",r:"S. America",m:"Jun",px:16,tg:18,be:13,pr:13600,rv:217600,bu:162000,ac:159200,bm:25.0,fixedCost:132000,varCost:1700,cats:{Hotels:38000,Cruise:0,Guides:24000,Transport:20000,Meals:22000,Entrances:16000,Gratuities:4800,Director:18000,Overhead:16400},commentary:"FX gain on USD/PEN reduced ground operator cost by $2,800. Favorable outcome — below-plan pax (16 vs 18 target) partially offset by cost savings.",action:"Add FX sensitivity column to Peru costing sheet. Model impact of 5% PEN movement on per-person cost.",vs:[{i:"Ground operator",b:44000,a:41200,nt:"FX gain USD/PEN",act:"Add FX sensitivity to costing model"},{i:"Entrances",b:16000,a:16800,nt:"Machu Picchu permit price increase",act:"Update rate table — new pricing effective Feb 2025"}]},
+  {id:5,n:"Norwegian Fjords",s:"Fjords",t:"River Cruise",r:"Europe",m:"Jul",px:24,tg:24,be:18,pr:10800,rv:259200,bu:192000,ac:198500,bm:25.9,fixedCost:160000,varCost:1604,cats:{Hotels:28000,Cruise:84000,Guides:14000,Transport:10000,Meals:26000,Entrances:8500,Gratuities:7200,Director:14000,Overhead:6800},commentary:"Unforecasted fuel surcharge from cruise operator added $6,500 to vessel costs. Industry-wide issue — three competing operators also affected in Q3 2025.",action:"Add fuel surcharge contingency line (est. $300/pax) to all future river cruise costing templates.",vs:[{i:"Cruise fuel surcharge",b:84000,a:90500,nt:"Operator fuel surcharge — unforecasted",act:"Add $300/pax fuel contingency to river cruise template"},{i:"Onboard meals",b:26000,a:27200,nt:"Group upgrade — passenger request",act:"Clarify meal inclusion scope in partner communications"},{i:"Gratuities",b:7200,a:6800,nt:"Slightly under",act:"No action needed"}]},
+  {id:6,n:"Morocco Unveiled",s:"Morocco",t:"Land",r:"Africa",m:"Sep",px:18,tg:20,be:14,pr:9800,rv:176400,bu:132000,ac:128400,bm:25.2,fixedCost:106000,varCost:1244,cats:{Hotels:28000,Cruise:0,Guides:20000,Transport:16000,Meals:18000,Entrances:7200,Gratuities:4400,Director:14000,Overhead:20800},commentary:"Best cost performance relative to plan. FX gain on USD/MAD saved $3,600 on ground operator contract. Riad hotels came in on budget.",action:"Use Morocco ground operator as benchmark for other Africa programs. Document FX hedging window for MAD contracts.",vs:[{i:"Ground operator",b:36000,a:32400,nt:"FX gain USD/MAD",act:"Document optimal hedging window for MAD contracts"},{i:"Hotels (riads)",b:28000,a:27800,nt:"On budget",act:"Lock same properties for FY2026 early"}]},
+  {id:7,n:"Bhutan & Nepal",s:"Bhutan",t:"Land",r:"Asia",m:"Oct",px:14,tg:18,be:13,pr:16200,rv:226800,bu:172000,ac:185000,bm:24.2,fixedCost:155000,varCost:2143,cats:{Hotels:42000,Cruise:0,Guides:32000,Transport:24000,Meals:24000,Entrances:18000,Gratuities:5000,Director:20000,Overhead:20000},commentary:"Bhutan government increased Sustainable Development Fee from $200 to $250/day effective Sep 2025 — added $12,000 unbudgeted cost. Pax shortfall (14 vs 18 target) amplified fixed cost per person. Largest margin miss FY2025.",action:"Add SDF sensitivity line to all Bhutan costing models. Build 5% contingency for government fee risk in all Asia land programs. Consider minimum departure pax of 16 for Bhutan.",vs:[{i:"Bhutan SDF fee",b:36000,a:48000,nt:"Govt rate increase — unforecasted Sep 2025",act:"Add SDF sensitivity column — model at $200, $250, $300/day"},{i:"Hotels",b:42000,a:44000,nt:"Forced upgrade — original property unavailable",act:"Secure backup hotel at contracted rate before departure"},{i:"Guides & permits",b:32000,a:34000,nt:"Extra trekking permits required",act:"Include trekking permit buffer in base cost"},{i:"Ground transport",b:24000,a:21000,nt:"Route optimization saving",act:"Document for future Bhutan costing"}]},
+  {id:8,n:"Amalfi & Sicily",s:"Amalfi",t:"Land",r:"Europe",m:"Nov",px:22,tg:24,be:17,pr:11600,rv:255200,bu:190000,ac:186500,bm:25.5,fixedCost:154000,varCost:1477,cats:{Hotels:44000,Cruise:0,Guides:22000,Transport:16000,Meals:28000,Entrances:10000,Gratuities:6600,Director:16000,Overhead:43900},commentary:"Strong cost performance. Off-season hotel rates in Sicily 8% below contract. Overhead allocation higher due to Q4 marketing costs — not departure-specific.",action:"Review overhead allocation methodology. Consider separating marketing costs from departure P&L for cleaner margin reporting.",vs:[{i:"Hotels",b:44000,a:42800,nt:"Off-season rates applied",act:"Align future Nov-Dec departures to same hotels"},{i:"Meals",b:28000,a:27400,nt:"Under budget",act:"No action needed"},{i:"Entrance fees",b:10000,a:10300,nt:"Minor increase",act:"Update rate table for FY2026"}]},
+];
+
+const CH={gold:"#8B7340",goldL:"#5E4A20",blue:"#2B6CB0",green:"#1A7A4A",red:"#B83030",amber:"#9A620A",muted:"#7A6E58",teal:"#1A8070",purple:"#6B4FA0",coral:"#A04030"};
+const PC=["#8B7340","#2B6CB0","#1A7A4A","#A04030","#6B4FA0","#B83030","#1A8070","#9A620A","#7A6E58"];
+const TT={backgroundColor:"#FFFFFF",titleColor:"#2C2210",bodyColor:"#7A6E58",borderColor:"#D6CCB8",borderWidth:1,padding:11,cornerRadius:7,titleFont:{size:11,weight:"600"},bodyFont:{size:11},boxShadow:"0 2px 8px rgba(100,80,40,.15)"};
+const fm=n=>{const a=Math.abs(n),s=n<0?"-":"";return a>=1e6?s+"$"+(a/1e6).toFixed(2)+"M":a>=1e4?s+"$"+Math.round(a/1e3)+"K":a>=1e3?s+"$"+(a/1e3).toFixed(1)+"K":s+"$"+Math.round(a)};
+const fs=n=>(n>=0?"+":"")+n.toFixed(1)+"%";
+const gm=j=>(j.rv-j.ac)/j.rv*100;
+const bm=j=>(j.rv-j.bu)/j.rv*100;
+const ragColor=j=>{const d=gm(j)-bm(j);return d>=0?CH.green:d>=-2?CH.amber:CH.red};
+const ragClass=j=>{const d=gm(j)-bm(j);return d>=0?"rag-g":d>=-2?"rag-a":"rag-r"};
+const ragDot=j=>{const d=gm(j)-bm(j);return d>=0?"rag-dot-g":d>=-2?"rag-dot-a":"rag-dot-r"};
+
+function sw(id,btn){
+  document.querySelectorAll(".tc").forEach(e=>e.classList.remove("on"));
+  document.querySelectorAll(".tbtn").forEach(e=>e.classList.remove("on"));
+  document.getElementById("t-"+id).classList.add("on");
+  btn.classList.add("on");
+}
+
+/* EXEC SUMMARY */
+(()=>{
+  const container=document.getElementById("exec-rag");
+  J.forEach(j=>{
+    const am=gm(j),diff=am-bm(j);
+    const div=document.createElement("div");
+    div.style.cssText="display:flex;justify-content:space-between;align-items:center;padding:9px 14px;border-bottom:1px solid rgba(27,58,106,.3);font-size:12.5px";
+    div.innerHTML=`<span><span class="${ragDot(j)}"></span>${j.n}</span><span class="${ragClass(j)}">${am.toFixed(1)}% &nbsp;<span style="font-size:11px;opacity:.8">${fs(diff)}</span></span>`;
+    container.appendChild(div);
+  });
+  new Chart(document.getElementById("cExecPie"),{type:"doughnut",data:{labels:["Land (5)","River Cruise (2)","Land+Cruise (1)"],datasets:[{data:[63.3,26.3,10.4],backgroundColor:[CH.gold,CH.blue,CH.coral],borderWidth:0,hoverOffset:4}]},options:{responsive:true,maintainAspectRatio:false,cutout:"60%",plugins:{legend:{display:true,position:"bottom",labels:{color:CH.muted,font:{size:10},boxWidth:10,padding:12}},tooltip:{...TT,callbacks:{label:ctx=>{const margins=[291800,121100,48000];return" "+fm(margins[ctx.dataIndex])+" ("+ctx.raw.toFixed(1)+"%)"}}}}}})
+})();
+
+/* OVERVIEW CHARTS */
+new Chart(document.getElementById("cOv"),{
+  data:{labels:J.map(j=>j.s),datasets:[
+    {type:"bar",label:"Revenue",data:J.map(j=>j.rv),backgroundColor:"rgba(139,115,64,.75)",borderRadius:4,yAxisID:"y"},
+    {type:"bar",label:"Actual cost",data:J.map(j=>j.ac),backgroundColor:"rgba(43,108,176,.5)",borderRadius:4,yAxisID:"y"},
+    {type:"line",label:"Actual margin %",data:J.map(j=>+gm(j).toFixed(1)),borderColor:CH.green,backgroundColor:"transparent",borderWidth:2.5,pointRadius:5,pointBackgroundColor:CH.green,pointBorderColor:"#FFFFFF",pointBorderWidth:2,yAxisID:"y2"},
+    {type:"line",label:"Budget margin %",data:J.map(j=>+bm(j).toFixed(1)),borderColor:CH.muted,backgroundColor:"transparent",borderWidth:1.5,borderDash:[5,4],pointRadius:0,yAxisID:"y2"},
+  ]},
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{...TT,callbacks:{label:ctx=>ctx.dataset.label.includes("%")?" "+ctx.raw.toFixed(1)+"%":" "+fm(ctx.raw)}}},
+    scales:{y:{position:"left",grid:{color:"rgba(180,160,120,.28)"},ticks:{color:CH.muted,font:{size:10},callback:v=>"$"+v/1000+"K"},border:{display:false}},y2:{position:"right",min:14,max:32,grid:{display:false},ticks:{color:CH.muted,font:{size:10},callback:v=>v+"%"},border:{display:false}},x:{grid:{display:false},ticks:{color:CH.muted,font:{size:11}},border:{display:false}}}}
+});
+
+(()=>{
+  const cats={};J.forEach(j=>Object.entries(j.cats).forEach(([k,v])=>{if(v>0)cats[k]=(cats[k]||0)+v}));
+  const sorted=Object.entries(cats).sort((a,b)=>b[1]-a[1]);
+  new Chart(document.getElementById("cPie"),{type:"doughnut",data:{labels:sorted.map(e=>e[0]),datasets:[{data:sorted.map(e=>e[1]),backgroundColor:PC,borderWidth:0,hoverOffset:5}]},options:{responsive:true,maintainAspectRatio:false,cutout:"60%",plugins:{legend:{display:false},tooltip:{...TT,callbacks:{label:ctx=>" "+fm(ctx.raw)}}}}});
+  const leg=document.getElementById("pie-leg");
+  sorted.slice(0,7).forEach(([name,val],i)=>{const d=document.createElement("div");d.className="pie-row";d.innerHTML=`<span class="pie-n"><span class="sw" style="background:${PC[i]}"></span>${name}</span><span style="color:#2C2210;font-weight:500">${fm(val)}</span>`;leg.appendChild(d);});
+})();
+
+/* P&L TABLE */
+(()=>{
+  const tb=document.getElementById("pl-body");
+  J.forEach((j,i)=>{
+    const am=gm(j),bm2=bm(j),diff=am-bm2,vd=j.ac-j.bu;
+    const ac=am>=26?CH.green:am>=22?CH.amber:CH.red;
+    const tc=j.t.includes("Cruise")&&j.t.includes("Land")?"bb":j.t.includes("Cruise")?"bc":"bl";
+    const ragCls=diff>=0?"rag-g":diff>=-2?"rag-a":"rag-r";
+    const ragD=diff>=0?"rag-dot-g":diff>=-2?"rag-dot-a":"rag-dot-r";
+    const statusLabel=diff>=0?"On track":diff>=-2?"Monitor":"Review";
+    const tr=document.createElement("tr");if(i%2)tr.className="alt";
+    tr.innerHTML=`<td><div style="font-weight:500">${j.n}</div><div style="font-size:11px;color:#7A6E58">${j.r} · ${j.m} 2025</div></td><td><span class="b ${tc}">${j.t}</span></td><td>${j.px}<span style="color:#AFA08A">/${j.tg}</span></td><td style="font-weight:500">${fm(j.rv)}</td><td style="color:#7A6E58">${fm(j.bu)}</td><td>${fm(j.ac)}</td><td style="color:${vd<=0?CH.green:CH.red};font-weight:500">${vd>0?"+":""}${fm(vd)}</td><td style="color:${ac};font-weight:500">${am.toFixed(1)}%</td><td style="color:${diff>=0?CH.green:CH.red};font-weight:500">${fs(diff)}</td><td><span class="${ragD}"></span><span class="${ragCls}">${statusLabel}</span></td><td style="font-size:11px;color:#7A6E58;max-width:200px;white-space:normal;line-height:1.5">${j.commentary.substring(0,80)}...</td>`;
+    tb.appendChild(tr);
+  });
+})();
+
+/* JOURNEY COSTING */
+let csPax=20;
+let sensitivityChart=null;
+function setPax(p,btn){csPax=p;document.querySelectorAll(".pax-btn").forEach(b=>b.classList.remove("on"));btn.classList.add("on");renderCosting();}
+function renderCosting(){
+  const ji=parseInt(document.getElementById("cs-journey").value);
+  const targetM=parseInt(document.getElementById("cs-margin").value)/100;
+  const j=J[ji];
+  const pax=csPax;
+  const cats=j.cats;
+  const totalCost=Object.values(cats).reduce((a,b)=>a+b,0);
+  const scaleFactor=pax/20;
+  const scaledCats={};
+  Object.entries(cats).forEach(([k,v])=>{
+    if(k==="Hotels"||k==="Cruise")scaledCats[k]=Math.round(v*(0.7+0.3*scaleFactor));
+    else if(k==="Overhead")scaledCats[k]=v;
+    else scaledCats[k]=Math.round(v*scaleFactor);
+  });
+  const scaledTotal=Object.values(scaledCats).reduce((a,b)=>a+b,0);
+  const contingency=Math.round(scaledTotal*0.04);
+  const totalWithContingency=scaledTotal+contingency;
+  const costPerPax=Math.round(totalWithContingency/pax);
+  const sellingPrice=Math.round(costPerPax/(1-targetM));
+  const actualMargin=((sellingPrice-costPerPax)/sellingPrice*100);
+  const singleSupplement=Math.round(sellingPrice*0.25);
+  const container=document.getElementById("costing-table");
+  const sections={
+    "Accommodation & Vessel":["Hotels","Cruise"],
+    "People & Expertise":["Guides","Director"],
+    "Transport":["Transport"],
+    "Food & Activities":["Meals","Entrances","Gratuities"],
+    "Administration":["Overhead"]
+  };
+  let html=`<div style="background:var(--s1)">
+  <div class="cost-hdr">
+    <div>Cost category</div>
+    <div style="text-align:right">Total cost</div>
+    <div style="text-align:right">Per person</div>
+    <div style="text-align:right">% of total</div>
+    <div style="text-align:right">Formula logic</div>
+    <div style="text-align:right">Status</div>
+  </div>`;
+  Object.entries(sections).forEach(([secName,keys])=>{
+    const secTotal=keys.reduce((a,k)=>a+(scaledCats[k]||0),0);
+    if(secTotal===0)return;
+    html+=`<div class="cost-section-hdr">${secName}</div>`;
+    keys.forEach((k,i)=>{
+      const v=scaledCats[k]||0;if(v===0)return;
+      const pp=Math.round(v/pax);
+      const pct=(v/scaledTotal*100).toFixed(1);
+      const formulaHint=k==="Hotels"?"XLOOKUP(JCode, RateTable)":k==="Cruise"?"IFS(Pax>=22,PEAK,...)":k==="Guides"?"SUMIFS(Rates,Cat,Guides)":k==="Overhead"?"Fixed allocation":"XLOOKUP × Pax";
+      html+=`<div class="cost-row${i%2===1?" alt":""}">
+        <div style="color:var(--cream)">${k}</div>
+        <div style="text-align:right">${fm(v)}</div>
+        <div style="text-align:right;color:var(--goldL)">${fm(pp)}</div>
+        <div style="text-align:right;color:var(--muted)">${pct}%</div>
+        <div style="text-align:right"><span class="formula-tag">${formulaHint}</span></div>
+        <div style="text-align:right"><span class="b bs" style="font-size:9px">Sourced</span></div>
+      </div>`;
+    });
+  });
+  html+=`<div class="cost-section-hdr">Contingency &amp; Pricing Summary</div>
+  <div class="cost-row">
+    <div style="color:var(--amber)">Contingency buffer (4%)</div>
+    <div style="text-align:right;color:var(--amber)">${fm(contingency)}</div>
+    <div style="text-align:right;color:var(--amber)">${fm(Math.round(contingency/pax))}</div>
+    <div style="text-align:right;color:var(--muted)">4.0%</div>
+    <div style="text-align:right"><span class="formula-tag">= Total × 0.04</span></div>
+    <div style="text-align:right"><span class="b bw" style="font-size:9px">Buffer</span></div>
+  </div>
+  <div class="cost-row total">
+    <div>Total cost at ${pax} pax</div>
+    <div style="text-align:right">${fm(totalWithContingency)}</div>
+    <div style="text-align:right;color:var(--goldL)">${fm(costPerPax)}</div>
+    <div style="text-align:right">100%</div>
+    <div style="text-align:right"><span class="formula-tag">SUMIFS all cats</span></div>
+    <div></div>
+  </div>
+  <div class="cost-row" style="background:rgba(139,115,64,.07)">
+    <div style="color:var(--goldL);font-weight:500">→ Recommended selling price</div>
+    <div style="text-align:right;color:var(--goldL);font-weight:500">${fm(sellingPrice*pax)}</div>
+    <div style="text-align:right;color:var(--goldL);font-weight:500">${fm(sellingPrice)}</div>
+    <div style="text-align:right;color:var(--green);font-weight:500">${actualMargin.toFixed(1)}%</div>
+    <div style="text-align:right"><span class="formula-tag">Cost/(1−Margin%)</span></div>
+    <div style="text-align:right"><span class="b bs" style="font-size:9px">✓ Target</span></div>
+  </div>
+  <div class="cost-row">
+    <div style="color:var(--muted)">Single supplement</div>
+    <div style="text-align:right;color:var(--muted)">—</div>
+    <div style="text-align:right;color:var(--cream)">${fm(singleSupplement)}</div>
+    <div style="text-align:right;color:var(--muted)">—</div>
+    <div style="text-align:right"><span class="formula-tag">Price × 0.25</span></div>
+    <div></div>
+  </div>
+  </div>`;
+  container.innerHTML=html;
+  renderSensitivity(j,targetM);
+}
+
+function renderSensitivity(j,targetM){
+  const paxLevels=[14,16,18,20,22,24];
+  const costs=paxLevels.map(p=>{
+    const cats=j.cats;const sf=p/20;
+    let total=0;
+    Object.entries(cats).forEach(([k,v])=>{
+      if(k==="Hotels"||k==="Cruise")total+=v*(0.7+0.3*sf);
+      else if(k==="Overhead")total+=v;
+      else total+=v*sf;
+    });
+    total*=1.04;
+    return Math.round(total/p);
+  });
+  const prices=costs.map(c=>Math.round(c/(1-targetM)));
+  const margins=costs.map((c,i)=>((prices[i]-c)/prices[i]*100));
+  if(sensitivityChart){sensitivityChart.destroy();}
+  sensitivityChart=new Chart(document.getElementById("cSensitivity"),{
+    data:{labels:paxLevels.map(p=>p+" pax"),datasets:[
+      {type:"bar",label:"Cost per person",data:costs,backgroundColor:"rgba(43,108,176,.45)",borderRadius:4,yAxisID:"y"},
+      {type:"bar",label:"Selling price",data:prices,backgroundColor:"rgba(139,115,64,.55)",borderRadius:4,yAxisID:"y"},
+      {type:"line",label:"Gross margin %",data:margins.map(m=>+m.toFixed(1)),borderColor:CH.green,backgroundColor:"transparent",borderWidth:2,pointRadius:5,pointBackgroundColor:CH.green,pointBorderColor:"#FFFFFF",pointBorderWidth:2,yAxisID:"y2"},
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:true,position:"bottom",labels:{color:CH.muted,font:{size:10},boxWidth:10,padding:12}},tooltip:{...TT,callbacks:{label:ctx=>ctx.dataset.label.includes("%")?" "+ctx.raw.toFixed(1)+"%":" "+fm(ctx.raw)}},},
+      scales:{y:{grid:{color:"rgba(180,160,120,.28)"},ticks:{color:CH.muted,font:{size:10},callback:v=>"$"+v.toLocaleString()},border:{display:false}},y2:{position:"right",min:10,max:35,grid:{display:false},ticks:{color:CH.muted,font:{size:10},callback:v=>v+"%"},border:{display:false}},x:{grid:{display:false},ticks:{color:CH.muted,font:{size:11}},border:{display:false}}}}
+  });
+}
+renderCosting();
+
+/* VARIANCE CHART */
+new Chart(document.getElementById("cVar"),{type:"bar",data:{labels:J.map(j=>j.s),datasets:[{label:"Budget",data:J.map(j=>j.bu),backgroundColor:"rgba(122,110,88,.35)",borderRadius:4},{label:"Actual",data:J.map(j=>j.ac),backgroundColor:"rgba(139,115,64,.85)",borderRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{...TT,callbacks:{label:ctx=>" "+fm(ctx.raw)}}},scales:{y:{grid:{color:"rgba(180,160,120,.28)"},ticks:{color:CH.muted,font:{size:10},callback:v=>"$"+v/1000+"K"},border:{display:false}},x:{grid:{display:false},ticks:{color:CH.muted,font:{size:11}},border:{display:false}}}}});
+
+(()=>{
+  const cont=document.getElementById("var-bars");
+  J.forEach(j=>{const v=j.ac-j.bu,p=v/j.bu*100,fav=v<=0;const d=document.createElement("div");d.className="mbr";d.innerHTML=`<div class="mbr-l"><span>${j.s}</span><span style="font-weight:500;color:${fav?CH.green:CH.red}">${fav?"":"+"}${fm(v)} (${p>0?"+":""}${p.toFixed(1)}%)</span></div><div class="bt"><div class="bf" style="width:${Math.min(Math.abs(p)/8*100,100)}%;background:${fav?CH.green:CH.red}"></div></div>`;cont.appendChild(d);});
+  const av=[];J.forEach(j=>j.vs.forEach(v=>av.push({...v,jn:j.s,d:v.a-v.b,action:v.act||""})));
+  av.sort((a,b)=>b.d-a.d);
+  const tb=document.getElementById("var-body");
+  av.forEach((v,i)=>{const fav=v.d<=0,sig=Math.abs(v.d)>=4000;let fl=`<span class="b bn">On track</span>`;if(sig&&!fav)fl=`<span class="b bd">Overrun</span>`;else if(sig&&fav)fl=`<span class="b bs">Favorable</span>`;const tr=document.createElement("tr");if(i%2)tr.className="alt";tr.innerHTML=`<td style="color:#7A6E58">${v.jn}</td><td>${v.i}</td><td style="color:#7A6E58">${fm(v.b)}</td><td>${fm(v.a)}</td><td style="color:${fav?CH.green:CH.red};font-weight:500">${fav?"−":"+"}${fm(Math.abs(v.d))}</td><td style="font-size:11px;color:#7A6E58;max-width:160px;white-space:normal">${v.nt}</td><td style="font-size:11px;color:var(--goldL);max-width:160px;white-space:normal">${v.action}</td><td>${fl}</td>`;tb.appendChild(tr);});
+})();
+
+/* BREAK-EVEN */
+new Chart(document.getElementById("cBE"),{type:"bar",data:{labels:J.map(j=>j.s),datasets:[{label:"Break-even pax",data:J.map(j=>j.be),backgroundColor:"rgba(184,48,48,.7)",borderRadius:4},{label:"Actual pax",data:J.map(j=>j.px),backgroundColor:"rgba(139,115,64,.85)",borderRadius:4},{label:"Target pax",data:J.map(j=>j.tg),backgroundColor:"rgba(122,110,88,.2)",borderRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{...TT,callbacks:{label:ctx=>` ${ctx.raw} pax`}}},scales:{y:{min:0,max:28,grid:{color:"rgba(180,160,120,.28)"},ticks:{color:CH.muted,font:{size:10}},border:{display:false}},x:{grid:{display:false},ticks:{color:CH.muted,font:{size:11}},border:{display:false}}}}});
+
+(()=>{
+  const tb=document.getElementById("be-body");
+  J.forEach((j,i)=>{
+    const am=gm(j),buf=j.px-j.be,risk=buf<=2?"High":buf<=4?"Medium":"Low";
+    const rc=risk==="High"?"bd":risk==="Medium"?"bw":"bs";
+    const ac=am>=26?CH.green:am>=22?CH.amber:CH.red;
+    const bc=risk==="High"?CH.red:risk==="Medium"?CH.amber:CH.green;
+    const fixedCost=j.fixedCost||Math.round(j.ac*0.75);
+    const varCostPP=j.varCost||Math.round((j.ac-fixedCost)/j.px);
+    const tr=document.createElement("tr");if(i%2)tr.className="alt";
+    tr.innerHTML=`<td><div style="font-weight:500">${j.n}</div><div style="font-size:11px;color:#7A6E58">${j.t} · ${j.m}</div></td><td style="color:${CH.goldL};font-weight:500">${fm(j.pr)}</td><td style="color:#7A6E58">${fm(fixedCost)}</td><td style="color:#7A6E58">${fm(varCostPP)}</td><td style="font-size:16px;font-weight:500">${j.be}</td><td style="font-weight:500">${j.px}</td><td style="color:#7A6E58">${j.tg}</td><td><div style="display:flex;align-items:center;gap:8px"><div class="bt" style="width:44px"><div class="bf" style="width:${Math.min(buf/8*100,100)}%;background:${bc}"></div></div><span>+${buf}</span></div></td><td style="color:${ac};font-weight:500">${am.toFixed(1)}%</td><td><span class="b ${rc}">${risk}</span></td>`;
+    tb.appendChild(tr);
+  });
+})();
+
+/* COST CONTROL */
+const ACCS=[
+  {id:"ACC-01",nm:"Hotel Room Nights",dept:"Accommodation"},{id:"ACC-02",nm:"Hotel Min. Guarantee",dept:"Accommodation"},
+  {id:"ACC-03",nm:"Cruise / Vessel Fees",dept:"Cruise & Vessel"},{id:"ACC-04",nm:"Port Charges & Taxes",dept:"Cruise & Vessel"},
+  {id:"ACC-05",nm:"Local Guide Fees",dept:"People & Expertise"},{id:"ACC-06",nm:"Tour Director / Escort",dept:"People & Expertise"},
+  {id:"ACC-07",nm:"Ground Transport",dept:"Transport"},{id:"ACC-08",nm:"Airport Transfers",dept:"Transport"},
+  {id:"ACC-09",nm:"Meals & Beverage",dept:"Food & Activities"},{id:"ACC-10",nm:"Entrance Fees",dept:"Food & Activities"},
+  {id:"ACC-11",nm:"Gratuities",dept:"Food & Activities"},{id:"ACC-12",nm:"Speaker / Lecturer Fees",dept:"Food & Activities"},
+  {id:"ACC-13",nm:"Travel Insurance",dept:"Admin & Overhead"},{id:"ACC-14",nm:"Marketing / Brochure",dept:"Admin & Overhead"},
+  {id:"ACC-15",nm:"Credit Card Fees",dept:"Admin & Overhead"},{id:"ACC-16",nm:"Overhead / G&A",dept:"Admin & Overhead"},
+  {id:"ACC-17",nm:"Cancellation / Attrition",dept:"Admin & Overhead"},
+];
+const MAC={"ACC-01":[12200,9800,38000,52000,34000,38000,28000,12400,27800,42000,44000,0],"ACC-02":[0,0,0,0,0,0,0,0,0,0,0,0],"ACC-03":[0,0,72000,0,58000,0,84000,0,0,0,0,0],"ACC-04":[0,0,4200,0,3800,0,8600,0,0,0,0,0],"ACC-05":[8000,6000,18000,28000,16000,24000,14000,8000,20000,32000,22000,0],"ACC-06":[6000,6000,16000,18000,14000,18000,14000,6000,14000,20000,16000,0],"ACC-07":[4800,4800,14000,18000,12000,20000,10000,4800,16000,24000,16000,0],"ACC-08":[2400,2400,4800,5600,4400,6400,7200,2400,4800,6400,5600,0],"ACC-09":[7200,7200,24000,26000,20000,22000,26000,7200,18000,24000,28000,0],"ACC-10":[3600,3600,9800,14000,8000,16000,8500,3600,7200,18000,10000,0],"ACC-11":[2000,2000,6600,5400,5200,4800,7200,2000,4400,5000,6600,0],"ACC-12":[4000,4000,8000,18000,6000,10000,0,4000,14000,20000,12000,0],"ACC-13":[1800,1800,2800,3600,2800,3200,4800,1800,3200,5200,3800,0],"ACC-14":[4200,4200,5600,7200,5600,6400,7200,4200,8400,8000,7200,0],"ACC-15":[1600,1600,2400,2800,2400,2800,4200,1600,2800,3600,3400,0],"ACC-16":[14000,14000,14000,30100,8800,16400,6800,14000,20800,20000,43900,0],"ACC-17":[800,800,0,0,0,0,600,800,0,2000,0,0]};
+const MPY={"ACC-01":[10800,8400,32800,46200,29800,34600,24400,10200,24200,36800,40400,0],"ACC-02":[0,0,0,0,0,0,0,0,0,0,0,0],"ACC-03":[0,0,64000,0,51000,0,74000,0,0,0,0,0],"ACC-04":[0,0,3600,0,3200,0,7600,0,0,0,0,0],"ACC-05":[7200,5400,16200,24200,14400,21400,12600,7200,17200,28800,19800,0],"ACC-06":[5400,5400,14400,16200,12600,16200,12600,5400,13000,18000,14400,0],"ACC-07":[4200,4200,12600,16200,10800,18000,9000,4200,14400,21600,14400,0],"ACC-08":[2200,2200,4400,5000,4000,5800,6600,2200,4200,5800,5000,0],"ACC-09":[6400,6400,21600,23400,18000,19800,23400,6400,16400,21600,25200,0],"ACC-10":[3200,3200,8800,12600,7200,14400,7700,3200,6400,16200,9000,0],"ACC-11":[1800,1800,5900,4900,4700,4300,6500,1800,3800,4500,5900,0],"ACC-12":[3600,3600,7200,16200,5400,9000,0,3600,11000,18000,10800,0],"ACC-13":[1600,1600,2600,3200,2600,2900,4400,1600,2800,4700,3400,0],"ACC-14":[3800,3800,5000,6600,5000,5800,6600,3800,8800,7200,6600,0],"ACC-15":[1400,1400,2200,2500,2200,2500,3800,1400,2400,3200,3000,0],"ACC-16":[12600,12600,12600,27100,7900,14800,6100,12600,18600,18000,39500,0],"ACC-17":[700,700,0,0,0,0,500,700,1800,0,0,0]};
+const DEPTS=["Accommodation","Cruise & Vessel","People & Expertise","Transport","Food & Activities","Admin & Overhead"];
+const DACC={"Accommodation":["ACC-01","ACC-02"],"Cruise & Vessel":["ACC-03","ACC-04"],"People & Expertise":["ACC-05","ACC-06"],"Transport":["ACC-07","ACC-08"],"Food & Activities":["ACC-09","ACC-10","ACC-11","ACC-12"],"Admin & Overhead":["ACC-13","ACC-14","ACC-15","ACC-16","ACC-17"]};
+const MN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+let ccPrd="MTD";
+function setPrd(p){ccPrd=p;["MTD","YTD","FY"].forEach(x=>document.getElementById("pb-"+x.toLowerCase()).classList.toggle("on",x===p));renderCC();}
+function getV(d,mi,mode){if(mode==="MTD")return d[mi]||0;if(mode==="YTD"){let s=0;for(let i=0;i<=mi;i++)s+=d[i]||0;return s;}let s=0;for(let i=0;i<12;i++)s+=d[i]||0;return s;}
+function fmC(n){if(n===0)return"—";const a=Math.abs(n),s=n<0?"-":"";if(a>=1e6)return s+"$"+(a/1e6).toFixed(1)+"M";if(a>=1e4)return s+"$"+Math.round(a/1e3)+"K";if(a>=1e3)return s+"$"+(a/1e3).toFixed(1)+"K";return s+"$"+Math.round(a);}
+function mkBar(delta,maxD){if(delta===0||maxD===0)return`<div class="bci"><div class="zero-l"></div><span style="position:absolute;left:50%;transform:translateX(-50%);font-size:10px;color:#AFA08A">—</span></div>`;const pct=Math.min(Math.abs(delta)/maxD*44,44);const fav=delta<0;const lbl=(fav?"-":"+")+fmC(Math.abs(delta));if(fav)return`<div class="bci"><div class="zero-l"></div><div class="bneg" style="width:${pct}%"></div><span class="blbl lft">${lbl}</span></div>`;return`<div class="bci"><div class="zero-l"></div><div class="bpos" style="width:${pct}%"></div><span class="blbl rgt">${lbl}</span></div>`;}
+function renderCC(){
+  const mi=parseInt(document.getElementById("cc-mo").value);const jf=document.getElementById("cc-jrn").value;const mode=ccPrd;const pmi=mi>0?mi-1:0;
+  let lbl=mode==="MTD"?`Month-to-date &nbsp;·&nbsp; ${MN[mi]} 2025 vs ${MN[pmi]} 2025 (ΔPM) &amp; ${MN[mi]} 2024 (ΔPY)`:mode==="YTD"?`Year-to-date Jan–${MN[mi]} 2025 vs prior month YTD (ΔPM) &amp; Jan–${MN[mi]} 2024 (ΔPY)`:`Full year FY 2025 vs FY 2024 (ΔPY)`;
+  document.getElementById("cc-lbl").innerHTML=lbl;
+  let accs=ACCS;if(jf==="LAND")accs=ACCS.filter(a=>!["ACC-03","ACC-04"].includes(a.id));if(jf==="CRUISE")accs=ACCS.filter(a=>!["ACC-01","ACC-02","ACC-05","ACC-06"].includes(a.id));
+  const rows=accs.map(a=>{const acd=MAC[a.id]||[];const pyd=MPY[a.id]||[];const ac=getV(acd,mi,mode);const pm=mode==="FY"?getV(acd,5,mode):getV(acd,pmi,mode);const py=getV(pyd,mi,mode);return{...a,ac,pm,py,dpm:ac-pm,dpy:ac-py};});
+  const ds=document.getElementById("cc-depts");ds.innerHTML="";
+  DEPTS.forEach(d=>{const da=DACC[d]||[];let ac=0,pm=0,py=0;da.forEach(id=>{const r=rows.find(x=>x.id===id);if(r){ac+=r.ac;pm+=r.pm;py+=r.py;}});const dpm=ac-pm,dpy=ac-py;const pb=dpm===0?`<span class="db neu">ΔPM —</span>`:dpm>0?`<span class="db unf">ΔPM +${fmC(dpm)}</span>`:`<span class="db fav">ΔPM ${fmC(dpm)}</span>`;const pyb=dpy===0?`<span class="db neu">ΔPY —</span>`:dpy>0?`<span class="db unf">ΔPY +${fmC(dpy)}</span>`:`<span class="db fav">ΔPY ${fmC(dpy)}</span>`;const el=document.createElement("div");el.className="dc";el.innerHTML=`<div class="dc-n">${d}</div><div class="dc-v">${fmC(ac)}</div><div class="dc-b">${pb}${pyb}</div>`;ds.appendChild(el);});
+  const allD=rows.flatMap(r=>[Math.abs(r.dpm),Math.abs(r.dpy)]);const maxD=Math.max(...allD,1);
+  const body=document.getElementById("zb-rows");body.innerHTML="";let tAC=0,tPM=0,tPY=0;
+  rows.forEach((r,i)=>{if(r.ac===0&&r.pm===0&&r.py===0)return;tAC+=r.ac;tPM+=r.pm;tPY+=r.py;const row=document.createElement("div");row.className="zr"+(i%2?" alt":"");row.innerHTML=`<div class="za">${r.id}</div><div class="zn">${r.nm}</div><div class="zbc">${mkBar(r.dpm,maxD)}</div><div class="zbc">${mkBar(r.dpy,maxD)}</div><div class="znum ac">${fmC(r.ac)}</div><div class="znum py">${fmC(r.py)}</div><div class="znum pm">${fmC(r.pm)}</div>`;body.appendChild(row);});
+  const tot=document.createElement("div");tot.className="zr tot";tot.innerHTML=`<div class="za" style="font-weight:500;color:#2C2210">TOT</div><div class="zn" style="font-weight:500">Total all accounts</div><div class="zbc">${mkBar(tAC-tPM,maxD)}</div><div class="zbc">${mkBar(tAC-tPY,maxD)}</div><div class="znum ac" style="font-size:13px">${fmC(tAC)}</div><div class="znum py">${fmC(tPY)}</div><div class="znum pm">${fmC(tPM)}</div>`;body.appendChild(tot);
+}
+document.getElementById("cc-mo").addEventListener("change",renderCC);
+document.getElementById("cc-jrn").addEventListener("change",renderCC);
+renderCC();
+
+/* ROLLING FORECAST */
+const SCENARIOS={
+  base:{label:"Base case",rev:1900000,margin:24.3,sub:"Base case — actuals through Nov, Dec projected at trend"},
+  up:{label:"Upside",rev:1960000,margin:25.1,sub:"Upside — Dec Amalfi full occupancy, FX tailwind on EUR contracts"},
+  down:{label:"Downside",rev:1840000,margin:23.1,sub:"Downside — Dec pax shortfall, fuel surcharge risk on remaining departures"}
+};
+let currentScenario="base";
+let forecastChart=null;
+function setScenario(s){
+  currentScenario=s;
+  ["base","up","down"].forEach(x=>document.getElementById("sc-"+x).classList.toggle("on",x===s));
+  const sc=SCENARIOS[s];
+  document.getElementById("fc-rev").textContent=fm(sc.rev);
+  document.getElementById("fc-margin").textContent=sc.margin+"%";
+  document.getElementById("fc-margin").style.color=sc.margin>=25?"#2EC98A":sc.margin>=23?"#F0A832":"#E55252";
+  document.getElementById("fc-rev-s").textContent="vs $1.72M budget";
+  document.getElementById("fc-margin-s").textContent="vs 25.1% plan";
+  document.getElementById("forecast-sub").textContent=sc.sub;
+  document.getElementById("scenario-label").textContent="Scenario: "+sc.label;
+  renderForecastChart(s);
+  renderForecastTable(s);
+}
+
+function renderForecastChart(scenario){
+  const months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  const actuals=[0,0,272800,266400,224000,217600,259200,0,176400,226800,255200,0];
+  const baseF=[18000,14000,0,0,0,0,0,0,0,0,0,22000];
+  const multiplier=scenario==="up"?1.06:scenario==="down"?0.94:1;
+  const forecast=baseF.map(v=>v>0?Math.round(v*multiplier):0);
+  const margins=[0,0,22.1,28.1,21.4,26.8,23.4,0,27.2,18.4,26.9,0];
+  const fMargins=[0,0,0,0,0,0,0,0,0,0,0,scenario==="up"?27.5:scenario==="down"?22.1:25.2];
+  if(forecastChart)forecastChart.destroy();
+  forecastChart=new Chart(document.getElementById("cForecast"),{
+    data:{labels:months,datasets:[
+      {type:"bar",label:"Actual revenue",data:actuals,backgroundColor:"rgba(139,115,64,.6)",borderRadius:4,yAxisID:"y"},
+      {type:"bar",label:"Forecast revenue",data:forecast,backgroundColor:"rgba(139,115,64,.3)",borderRadius:4,borderDash:[4,4],yAxisID:"y"},
+      {type:"line",label:"Actual margin %",data:margins.map(v=>v||null),borderColor:CH.green,backgroundColor:"transparent",borderWidth:2.5,pointRadius:5,pointBackgroundColor:CH.green,pointBorderColor:"#FFFFFF",pointBorderWidth:2,yAxisID:"y2",spanGaps:false},
+      {type:"line",label:"Forecast margin %",data:fMargins.map(v=>v||null),borderColor:CH.amber,backgroundColor:"transparent",borderWidth:1.5,borderDash:[5,4],pointRadius:4,pointBackgroundColor:CH.amber,yAxisID:"y2",spanGaps:false},
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:true,position:"bottom",labels:{color:CH.muted,font:{size:10},boxWidth:10,padding:12}},tooltip:{...TT,callbacks:{label:ctx=>ctx.dataset.label.includes("%")?" "+ctx.raw?.toFixed(1)+"%":" "+fm(ctx.raw||0)}},},
+      scales:{y:{grid:{color:"rgba(180,160,120,.28)"},ticks:{color:CH.muted,font:{size:10},callback:v=>"$"+v/1000+"K"},border:{display:false}},y2:{position:"right",min:14,max:32,grid:{display:false},ticks:{color:CH.muted,font:{size:10},callback:v=>v+"%"},border:{display:false}},x:{grid:{display:false},ticks:{color:CH.muted,font:{size:11}},border:{display:false}}}}
+  });
+}
+
+function renderForecastTable(scenario){
+  const mult=scenario==="up"?1.03:scenario==="down"?0.97:1;
+  const tb=document.getElementById("forecast-body");tb.innerHTML="";
+  J.forEach((j,i)=>{
+    const am=gm(j);const bm2=bm(j);
+    const fcRev=Math.round(j.rv*mult);const fcMargin=(am+(scenario==="up"?0.5:scenario==="down"?-0.5:0));
+    const diff=fcMargin-bm2;
+    const conf=scenario==="base"?"High":scenario==="up"?"Medium":"Medium";
+    const cc=conf==="High"?"bs":"bw";
+    const tr=document.createElement("tr");if(i%2)tr.className="alt";
+    tr.innerHTML=`<td><div style="font-weight:500">${j.n}</div><div style="font-size:11px;color:#7A6E58">${j.r} · ${j.m}</div></td><td><span class="b ${j.t.includes("Cruise")&&j.t.includes("Land")?"bb":j.t.includes("Cruise")?"bc":"bl"}">${j.t}</span></td><td></td><td style="color:#7A6E58">${fm(j.rv)}</td><td style="color:var(--goldL)">${fm(fcRev)}</td><td style="color:#7A6E58">${bm2.toFixed(1)}%</td><td style="color:${fcMargin>=25?CH.green:fcMargin>=22?CH.amber:CH.red};font-weight:500">${fcMargin.toFixed(1)}%</td><td style="color:${diff>=0?CH.green:CH.red};font-weight:500">${fs(diff)}</td><td><span class="b ${cc}">${conf}</span></td>`;
+    tb.appendChild(tr);
+  });
+}
+setScenario("base");
+
+/* ===== DATABASE TAB ===== */
+// All data derived directly from J[] — the single source of truth for every tab.
+// This guarantees 100% consistency: every number the CFO sees on any tab
+// can be traced here to its exact source.
+
+function dbsw(id,btn){
+  document.querySelectorAll(".dbs").forEach(e=>e.classList.remove("on"));
+  document.querySelectorAll("[id^='dbs-']").forEach(e=>e.classList.remove("on"));
+  document.getElementById("db-"+id).classList.add("on");
+  btn.classList.add("on");
+}
+
+// ── Utility formatters (shared with database tab) ──
+function dbFm(n){
+  if(n===null||n===undefined)return"—";
+  const a=Math.abs(n),s=n<0?"-":"";
+  return a>=1e6?s+"$"+(a/1e6).toFixed(2)+"M":a>=1e4?s+"$"+Math.round(a/1e3)+"K":a>=1e3?s+"$"+(a/1e3).toFixed(1)+"K":s+"$"+Math.round(a);
+}
+function dbAlt(i){return i%2===1?"background:rgba(255,255,255,.018)":"";}
+
+// ── Journey codes derived from J array ──
+function jCode(j){ return "AJ-2025-00"+j.id; }
+
+// ── Budget by category: distribute J[].bu proportionally to J[].cats ──
+// This ensures budget totals = J[].bu exactly (matches every dashboard tab)
+function budgetCats(j){
+  const ratio = j.bu / j.ac;
+  const raw   = {};
+  const keys  = Object.keys(j.cats);
+  let running = 0;
+  keys.forEach((k,i) => {
+    if(i < keys.length-1){
+      raw[k] = Math.round(j.cats[k] * ratio);
+      running += raw[k];
+    } else {
+      // Last category absorbs rounding difference so total = j.bu exactly
+      raw[k] = j.bu - running;
+    }
+  });
+  return raw;
+}
+
+// ── Partner orgs ──
+const PARTNERS = [
+  "Ohio State Alumni Assoc","Art Institute of Chicago","Northwestern Alumni Assoc",
+  "Smithsonian Institution","U Michigan Alumni","Field Museum Chicago",
+  "Columbia University Alumni","Chicago History Museum"
+];
+const TYPES  = ["River Cruise","Land","Land+Cruise","Land","River Cruise","Land","Land","Land"];
+const CODES  = ["AJ-2025-001","AJ-2025-002","AJ-2025-003","AJ-2025-004","AJ-2025-005","AJ-2025-006","AJ-2025-007","AJ-2025-008"];
+const BEPAX  = [17,14,16,13,18,14,13,17];
+const MINPAX = [14,14,14,12,16,14,12,16];
+
+// ── FX reference data ──
+const DB_FX=[
+  {curr:"EUR",name:"Euro",month:"Mar/May/Nov 2025",brate:1.10,arate:1.10,var:0.00,dir:"Neutral",impact:"Danube, Dalmatia, Amalfi departures — on budget"},
+  {curr:"JPY",name:"Japanese Yen",month:"Apr 2025",brate:0.0091,arate:0.0092,var:0.0001,dir:"Unfavorable",impact:"Japan — Yen strengthened slightly vs USD. Minor impact."},
+  {curr:"NOK",name:"Norwegian Krone",month:"Jul 2025",brate:0.10,arate:0.10,var:0.00,dir:"Neutral",impact:"Fjords departure — on budget"},
+  {curr:"PEN",name:"Peruvian Sol",month:"Jun 2025",brate:0.27,arate:0.268,var:-0.002,dir:"Favorable",impact:"Peru — FX gain reduced ground op cost by ~$2,800"},
+  {curr:"MAD",name:"Moroccan Dirham",month:"Sep 2025",brate:0.10,arate:0.1002,var:0.0002,dir:"Neutral",impact:"Morocco — marginal movement, immaterial"},
+  {curr:"USD",name:"US Dollar",month:"All 2025",brate:1.00,arate:1.00,var:0.00,dir:"Neutral",impact:"Base currency — no conversion required"},
+];
+
+// ── Audit trail ──
+const DB_AUDIT=[
+  {id:"CHG-001",ts:"2025-01-15",by:"D.Dantes",code:"AJ-2025-001",jname:"Treasures of the Danube",cat:"Hotel Room Nights",field:"Vienna hotel rate",old:"$34,500 contract",nw:"$38,545 invoiced",type:"Supplier surcharge",impact:"-$4,450",pts:"-1.6%",appr:"J.Corley",reason:"Peak season surcharge applied by property — not in original contract. Renegotiate before FY2026 pricing locks."},
+  {id:"CHG-002",ts:"2025-01-15",by:"D.Dantes",code:"AJ-2025-001",jname:"Treasures of the Danube",cat:"Port Charges",field:"EU port fee",old:"$8,400 budget",nw:"$9,200 actual",type:"Regulatory change",impact:"-$800",pts:"-0.3%",appr:"J.Corley",reason:"EU introduced new port environmental levy Jan 2025. Build into base rate for FY2026."},
+  {id:"CHG-003",ts:"2025-01-22",by:"D.Dantes",code:"AJ-2025-002",jname:"Imperial Japan",cat:"Local Guide Fees",field:"Guide rate (JPY/day)",old:"Budget JPY 384,615",nw:"Actual JPY 326,087",type:"Contract renegotiation",impact:"+$3,500",pts:"+1.3%",appr:"J.Corley",reason:"New 2-year contract with Japan Expert Guides — 15% reduction. Use as template for other Asia programs."},
+  {id:"CHG-004",ts:"2025-03-10",by:"D.Dantes",code:"AJ-2025-003",jname:"Dalmatian Coast",cat:"Cruise / Vessel Fees",field:"Charter minimum guarantee",old:"22 pax contracted",nw:"20 pax actual → $66,000",type:"Booking shortfall",impact:"-$8,000",pts:"-3.6%",appr:"J.Corley",reason:"Enrollment 20 pax — minimum guarantee clause activated. Reprice by $400/pax or renegotiate minimum for FY2026."},
+  {id:"CHG-005",ts:"2025-05-20",by:"D.Dantes",code:"AJ-2025-005",jname:"Norwegian Fjords",cat:"Cruise / Vessel Fees",field:"Fuel surcharge",old:"$0 budgeted",nw:"$6,500 invoiced",type:"Unforecasted surcharge",impact:"-$6,500",pts:"-2.5%",appr:"J.Corley",reason:"Nordic River Cruises applied fuel surcharge Q3 2025 — industry-wide. Add $300/pax contingency to all river cruise templates."},
+  {id:"CHG-006",ts:"2025-08-14",by:"D.Dantes",code:"AJ-2025-007",jname:"Bhutan & Nepal",cat:"Entrance Fees — SDF",field:"SDF per pax per day",old:"$200 (budgeted)",nw:"$250 (actual — govt increase)",type:"Government rate increase",impact:"-$12,000",pts:"-5.3%",appr:"J.Corley",reason:"Bhutan Tourism Board raised SDF effective Sep 1 2025. Notice received Aug 14 — after pricing locked. Add sensitivity buffer to all future Asia land programs."},
+  {id:"CHG-007",ts:"2025-08-20",by:"D.Dantes",code:"AJ-2025-007",jname:"Bhutan & Nepal",cat:"Hotel Room Nights",field:"Primary property unavailable",old:"Amankora Punakha $42,000",nw:"Backup lodge $44,000",type:"Forced substitution",impact:"-$2,000",pts:"-0.9%",appr:"J.Corley",reason:"Original property closed for maintenance. Secure contractual backup rate clause for FY2026."},
+  {id:"CHG-008",ts:"2025-10-15",by:"D.Dantes",code:"AJ-2025-008",jname:"Amalfi & Sicily",cat:"Overhead / G&A",field:"Q4 marketing allocation",old:"$16,000 budgeted",nw:"$43,900 allocated",type:"Internal allocation",impact:"-$27,900",pts:"-10.9%",appr:"J.Corley",reason:"Q4 marketing campaign costs allocated to Nov departure per Finance policy. Recommend separating marketing from departure P&L for FY2026 margin reporting."},
+];
+
+// ═══════════════════════════════════════════════════════
+// RENDER FUNCTIONS — all use J[] as single source of truth
+// ═══════════════════════════════════════════════════════
+
+// 1. JOURNEY MASTER
+function renderDBJM(){
+  const tb=document.getElementById("db-jm-body");if(!tb)return;
+  tb.innerHTML="";
+  J.forEach((j,i)=>{
+    const tc=j.t.includes("Cruise")&&j.t.includes("Land")?"b bb":j.t.includes("Cruise")?"b bc":"b bl";
+    const am=(j.rv-j.ac)/j.rv*100;
+    const bm=(j.rv-j.bu)/j.rv*100;
+    const tr=document.createElement("tr");tr.style=dbAlt(i);
+    tr.innerHTML=`
+      <td style="font-weight:500;color:var(--goldL)">${CODES[i]}</td>
+      <td style="font-weight:500">${j.n}</td>
+      <td><span class="${tc}">${j.t}</span></td>
+      <td>${j.r}</td>
+      <td>${j.m} 2025</td>
+      <td style="text-align:right">${j.tg}</td>
+      <td style="text-align:right;font-weight:500;color:${j.px<j.tg?"var(--amber)":"var(--green)"}">${j.px}</td>
+      <td style="text-align:right;color:var(--goldL)">$${j.pr.toLocaleString()}</td>
+      <td style="text-align:right;color:var(--amber);font-weight:500">${BEPAX[i]}</td>
+      <td style="text-align:right;color:${j.px>=BEPAX[i]?"var(--green)":"var(--red)"}">${j.px>=BEPAX[i]?"✓ +":"⚠ "}${j.px-BEPAX[i]}</td>
+      <td style="color:var(--muted);font-size:11px">${PARTNERS[i]}</td>
+      <td><span class="b bs">Completed</span></td>`;
+    tb.appendChild(tr);
+  });
+}
+
+// 2. BUDGET vs ACTUAL by Category
+// Budget = J[].bu distributed proportionally to J[].cats (sums to J[].bu exactly)
+// Actual = J[].cats (sums to J[].ac exactly)
+function renderDBBudget(){
+  const filter=document.getElementById("db-bud-filter")?.value||"ALL";
+  const tb=document.getElementById("db-bud-body");if(!tb)return;
+  tb.innerHTML="";
+
+  const jList = filter==="ALL" ? J : J.filter((_,i)=>CODES[i]===filter);
+
+  jList.forEach((j,idx)=>{
+    const code = CODES[J.indexOf(j)];
+    const bc   = budgetCats(j);   // budget by category — sums to j.bu
+    const ac   = j.cats;           // actual by category — sums to j.ac
+    const cats = Object.keys(ac);
+
+    // Section header row
+    const sh=document.createElement("tr");
+    sh.innerHTML=`<td colspan="6" style="background:var(--s2);padding:10px 14px;font-weight:600;color:var(--goldL);font-size:12px;border-bottom:1px solid var(--border)">${j.n} — ${code} &nbsp;·&nbsp; ${j.m} 2025 &nbsp;·&nbsp; ${j.px}/${j.tg} pax</td>`;
+    tb.appendChild(sh);
+
+    cats.forEach((cat,ci)=>{
+      if(!ac[cat])return;
+      const bAmt  = bc[cat]||0;
+      const aAmt  = ac[cat];
+      const vd    = aAmt-bAmt;
+      const vp    = bAmt>0?(vd/bAmt*100):0;
+      const fav   = vd<=0;
+      const sig   = Math.abs(vp)>5;
+      const tr=document.createElement("tr");
+      tr.style = ci%2===1?"background:rgba(255,255,255,.018)":"";
+      tr.innerHTML=`
+        <td style="padding-left:24px;color:var(--cream)">${cat}</td>
+        <td style="text-align:right;color:var(--muted)">${dbFm(bAmt)}</td>
+        <td style="text-align:right;font-weight:500">${dbFm(aAmt)}</td>
+        <td style="text-align:right;color:${fav?"var(--green)":"var(--red)"};font-weight:${sig?"500":"400"}">${vd>0?"+":""}${dbFm(vd)}</td>
+        <td style="text-align:right;color:${fav?"var(--green)":"var(--red)"}">${vp>0?"+":""}${vp.toFixed(1)}%</td>
+        <td>${sig?(fav?'<span class="b bs">Favorable</span>':'<span class="b bw">Overrun</span>'):'<span class="b bn">On Budget</span>'}</td>`;
+      tb.appendChild(tr);
+    });
+
+    // Journey subtotal row
+    const tf=document.createElement("tr");
+    const totVd=j.ac-j.bu;
+    const totVp=totVd/j.bu*100;
+    tf.innerHTML=`
+      <td style="background:var(--s2);font-weight:500;padding:9px 14px;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em">Total</td>
+      <td style="background:var(--s2);text-align:right;font-weight:500;color:var(--muted)">${dbFm(j.bu)}</td>
+      <td style="background:var(--s2);text-align:right;font-weight:500;color:var(--cream)">${dbFm(j.ac)}</td>
+      <td style="background:var(--s2);text-align:right;font-weight:500;color:${totVd>0?"var(--red)":"var(--green)"}">${totVd>0?"+":""}${dbFm(totVd)}</td>
+      <td style="background:var(--s2);text-align:right;color:${totVd>0?"var(--red)":"var(--green)"}">${totVp>0?"+":""}${totVp.toFixed(1)}%</td>
+      <td style="background:var(--s2)"></td>`;
+    tb.appendChild(tf);
+
+    // Spacer
+    if(filter==="ALL" && idx < jList.length-1){
+      const sp=document.createElement("tr");
+      sp.innerHTML=`<td colspan="6" style="height:8px;background:var(--bg)"></td>`;
+      tb.appendChild(sp);
+    }
+  });
+}
+
+// 3. NOTABLE VARIANCES — from J[].vs (these explain the budget vs actual differences)
+function renderDBActuals(){
+  const filter=document.getElementById("db-act-filter")?.value||"ALL";
+  const tb=document.getElementById("db-act-body");if(!tb)return;
+  tb.innerHTML="";
+
+  const jList = filter==="ALL" ? J : J.filter((_,i)=>CODES[i]===filter);
+
+  jList.forEach((j,idx)=>{
+    const code = CODES[J.indexOf(j)];
+
+    // Section header
+    const sh=document.createElement("tr");
+    sh.innerHTML=`<td colspan="7" style="background:var(--s2);padding:10px 14px;font-weight:600;color:var(--goldL);font-size:12px;border-bottom:1px solid var(--border)">${j.n} &nbsp;·&nbsp; Budget $${(j.bu/1000).toFixed(0)}K &nbsp;·&nbsp; Actual $${(j.ac/1000).toFixed(0)}K &nbsp;·&nbsp; Net variance ${j.ac>j.bu?"+":""}${dbFm(j.ac-j.bu)}</td>`;
+    tb.appendChild(sh);
+
+    if(j.vs && j.vs.length){
+      j.vs.forEach((v,vi)=>{
+        const vd=v.a-v.b;const vp=v.b>0?vd/v.b*100:0;const fav=vd<=0;
+        let flag=`<span class="b bn">On Budget</span>`;
+        if(Math.abs(vp)>10) flag=fav?`<span class="b bs">Favorable</span>`:`<span class="b bw">Overrun</span>`;
+        else if(Math.abs(vp)>3) flag=fav?`<span class="b bs">Favorable</span>`:`<span class="b bp">Monitor</span>`;
+        const tr=document.createElement("tr");
+        tr.style=vi%2===1?"background:rgba(255,255,255,.018)":"";
+        tr.innerHTML=`
+          <td style="padding-left:24px;font-weight:500">${v.i}</td>
+          <td style="text-align:right;color:var(--muted)">${dbFm(v.b)}</td>
+          <td style="text-align:right;font-weight:500">${dbFm(v.a)}</td>
+          <td style="text-align:right;color:${fav?"var(--green)":"var(--red)"};font-weight:500">${vd>0?"+":""}${dbFm(vd)}</td>
+          <td style="text-align:right;color:${fav?"var(--green)":"var(--red)"}">${vp>0?"+":""}${vp.toFixed(1)}%</td>
+          <td>${flag}</td>
+          <td style="font-size:11px;color:var(--muted)">${v.nt}</td>`;
+        tb.appendChild(tr);
+      });
+
+      // Forward action row
+      j.vs.forEach((v,vi)=>{
+        if(!v.act)return;
+        const tr=document.createElement("tr");
+        tr.style="background:rgba(200,152,42,.04)";
+        tr.innerHTML=`<td colspan="6" style="padding:5px 24px;font-size:10px;color:var(--goldL)">→ FY2026 action: ${v.act}</td><td></td>`;
+        tb.appendChild(tr);
+      });
+    } else {
+      const tr=document.createElement("tr");
+      tr.innerHTML=`<td colspan="7" style="padding:10px 24px;color:var(--muted);font-size:11px">✓ No significant variances — all line items on budget</td>`;
+      tb.appendChild(tr);
+    }
+
+    if(filter==="ALL" && idx < jList.length-1){
+      const sp=document.createElement("tr");
+      sp.innerHTML=`<td colspan="7" style="height:8px;background:var(--bg)"></td>`;
+      tb.appendChild(sp);
+    }
+  });
+}
+
+// 4. REVENUE P&L — directly from J[] (identical source as Journey P&L tab)
+function renderDBRevenue(){
+  const tb=document.getElementById("db-rev-body");
+  const tf=document.getElementById("db-rev-foot");
+  if(!tb||!tf)return;
+  tb.innerHTML="";tf.innerHTML="";
+
+  let totRv=0,totBu=0,totAc=0;
+  J.forEach((j,i)=>{
+    const am=(j.rv-j.ac)/j.rv*100;
+    const bm=(j.rv-j.bu)/j.rv*100;
+    const diff=am-bm;
+    const tc=j.t.includes("Cruise")&&j.t.includes("Land")?"b bb":j.t.includes("Cruise")?"b bc":"b bl";
+    const amColor=am>=26?"var(--green)":am>=22?"var(--amber)":"var(--red)";
+    const dot=diff>=0?'<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:5px"></span>':
+              diff>=-2?'<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--amber);margin-right:5px"></span>':
+                       '<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-right:5px"></span>';
+    const status=diff>=0?"On Track":diff>=-2?"Monitor":"Review";
+    totRv+=j.rv;totBu+=j.bu;totAc+=j.ac;
+
+    const tr=document.createElement("tr");tr.style=dbAlt(i);
+    tr.innerHTML=`
+      <td style="color:var(--goldL);font-size:10px">${CODES[i]}</td>
+      <td style="font-weight:500">${j.n}</td>
+      <td><span class="${tc}">${j.t}</span></td>
+      <td style="text-align:right">${j.px}<span style="color:var(--mdim)">/${j.tg}</span></td>
+      <td style="text-align:right;font-weight:500">${dbFm(j.rv)}</td>
+      <td style="text-align:right;color:var(--muted)">${dbFm(j.bu)}</td>
+      <td style="text-align:right">${dbFm(j.ac)}</td>
+      <td style="text-align:right;color:${j.ac>j.bu?"var(--red)":"var(--green)"};font-weight:500">${j.ac>j.bu?"+":""}${dbFm(j.ac-j.bu)}</td>
+      <td style="text-align:right;color:var(--muted)">${bm.toFixed(1)}%</td>
+      <td style="text-align:right;color:${amColor};font-weight:500">${am.toFixed(1)}%</td>
+      <td style="text-align:right;color:${diff>=0?"var(--green)":"var(--red)"};font-weight:500">${diff>0?"+":""}${diff.toFixed(1)}%</td>
+      <td style="text-align:right;color:var(--muted)">${dbFm(Math.round(j.rv/j.px))}</td>
+      <td style="text-align:right;color:var(--muted)">${dbFm(Math.round(j.ac/j.px))}</td>
+      <td>${dot}${status}</td>`;
+    tb.appendChild(tr);
+  });
+
+  // Portfolio totals
+  const pAm=(totRv-totAc)/totRv*100;
+  const pBm=(totRv-totBu)/totRv*100;
+  const pDiff=pAm-pBm;
+  tf.innerHTML=`<tr style="background:var(--s2)">
+    <td colspan="4" style="font-weight:500;color:var(--goldL);padding:10px 14px">Portfolio Total · FY 2025 · 8 departures</td>
+    <td style="text-align:right;font-weight:500;font-size:13px">${dbFm(totRv)}</td>
+    <td style="text-align:right;color:var(--muted)">${dbFm(totBu)}</td>
+    <td style="text-align:right;font-weight:500">${dbFm(totAc)}</td>
+    <td style="text-align:right;color:var(--red);font-weight:500">+${dbFm(totAc-totBu)}</td>
+    <td style="text-align:right;color:var(--muted)">${pBm.toFixed(1)}%</td>
+    <td style="text-align:right;color:var(--amber);font-weight:500">${pAm.toFixed(1)}%</td>
+    <td style="text-align:right;color:var(--red);font-weight:500">${pDiff.toFixed(1)}%</td>
+    <td colspan="3"></td>
+  </tr>`;
+}
+
+// 5. FX RATES
+function renderDBFX(){
+  const tb=document.getElementById("db-fx-body");if(!tb)return;
+  tb.innerHTML="";
+  DB_FX.forEach((r,i)=>{
+    const isUnfav=r.dir==="Unfavorable";
+    const isFav=r.dir==="Favorable";
+    const tr=document.createElement("tr");tr.style=dbAlt(i);
+    tr.innerHTML=`
+      <td style="font-weight:500;color:var(--goldL)">${r.curr}</td>
+      <td>${r.name}</td>
+      <td>${r.month}</td>
+      <td style="text-align:right">${r.brate}</td>
+      <td style="text-align:right;color:${isUnfav?"var(--red)":isFav?"var(--green)":"var(--muted)"}">${r.arate}</td>
+      <td style="text-align:right;color:${isUnfav?"var(--red)":isFav?"var(--green)":"var(--muted)"}">${r.var>0?"+":""}${r.var.toFixed(4)}</td>
+      <td style="color:${isUnfav?"var(--red)":isFav?"var(--green)":"var(--muted)"}">${r.dir}</td>
+      <td style="font-size:11px;color:var(--muted)">${r.impact}</td>`;
+    tb.appendChild(tr);
+  });
+}
+
+// 6. AUDIT TRAIL
+function renderDBAudit(){
+  const tb=document.getElementById("db-aud-body");if(!tb)return;
+  tb.innerHTML="";
+  DB_AUDIT.forEach((r,i)=>{
+    const isCrit=r.impact.startsWith("-$");
+    const val=parseFloat(r.impact.replace(/[$,+\-]/g,""));
+    const isBig=val>5000;
+    const tr=document.createElement("tr");
+    tr.style=isBig?"background:rgba(229,82,82,.06)":dbAlt(i);
+    tr.innerHTML=`
+      <td style="color:var(--goldL);font-size:10px;font-weight:500">${r.id}</td>
+      <td style="color:var(--muted);font-size:10px">${r.ts}</td>
+      <td>${r.by}</td>
+      <td style="color:var(--muted);font-size:10px">${r.code}</td>
+      <td style="font-size:11px">${r.cat}</td>
+      <td style="color:var(--muted)">${r.field}</td>
+      <td style="color:var(--muted)">${r.old}</td>
+      <td style="font-weight:500">${r.nw}</td>
+      <td><span class="b bn" style="font-size:9px">${r.type}</span></td>
+      <td style="font-weight:500;color:${r.impact.startsWith("-")?"var(--red)":"var(--green)"}">${r.impact}</td>
+      <td style="color:${r.pts.startsWith("-")?"var(--red)":"var(--green)"}">${r.pts}</td>
+      <td>${r.appr}</td>
+      <td style="font-size:11px;color:var(--muted);white-space:normal;line-height:1.5;max-width:240px">${r.reason}</td>`;
+    tb.appendChild(tr);
+  });
+}
+
+// 7. FORMULA GUIDE — explains how every dashboard number is calculated
+function renderDBFormulas(){
+  const c=document.getElementById("db-frm-content");if(!c)return;
+  c.innerHTML="";
+
+  // ── Section header helper ──
+  function sectionHdr(title, sub){
+    const d=document.createElement("div");
+    d.style.cssText="margin:24px 0 12px;padding-bottom:8px;border-bottom:2px solid var(--border)";
+    d.innerHTML=`<div style="font-size:14px;font-weight:600;color:var(--goldL);font-family:'Cormorant Garamond',serif">${title}</div><div style="font-size:11px;color:var(--muted);margin-top:3px">${sub}</div>`;
+    c.appendChild(d);
+  }
+
+  function addCard(f){
+    const div=document.createElement("div");div.className="frm-card";
+    div.innerHTML=`
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px">
+        <div class="frm-name">${f.col ? '<span style="font-family:monospace;font-size:10px;background:rgba(139,115,64,.1);color:var(--gold);border:1px solid rgba(139,115,64,.25);border-radius:4px;padding:1px 7px;margin-right:8px">'+f.col+'</span>' : ''}${f.name}</div>
+        <span class="b bn" style="font-size:9px;white-space:nowrap;margin-left:8px">${f.tab}</span>
+      </div>
+      <div class="frm-desc">${f.desc}</div>
+      <div class="frm-code">${f.code}</div>
+      <div class="frm-use">✦ ${f.use}</div>`;
+    c.appendChild(div);
+  }
+
+  // ════════════════════════════════════════════
+  // SECTION 1 — JOURNEY P&L TAB, COLUMN BY COLUMN
+  // ════════════════════════════════════════════
+  sectionHdr("Journey P&L — Column by Column",
+    "Every formula for every column visible in the Journey P&L tab. Column letters reference the Excel sheet built from the ERP database.");
+
+  const plFormulas=[
+    {
+      col:"Col A", tab:"Journey P&L", name:"Journey Name",
+      desc:"Pulls the journey name from the Journey Master table. Using XLOOKUP instead of a direct cell reference means the formula still works correctly if rows are reordered — it matches by journey code, not by position.",
+      code:`=XLOOKUP(JourneyCode, '01_Journey_Master'!A:A, '01_Journey_Master'!B:B)
+
+Or direct reference if rows are fixed:
+='01_Journey_Master'!B5   (row 5 = Danube, row 6 = Japan, etc.)
+
+Excel example (cell A2):
+=XLOOKUP("AJ-2025-001",'01_Journey_Master'!A:A,'01_Journey_Master'!B:B)
+→ Returns: "Treasures of the Danube"
+
+Sub-line (region · month):
+=XLOOKUP(A2,'01_Journey_Master'!B:B,'01_Journey_Master'!E:E)&" · "&XLOOKUP(A2,'01_Journey_Master'!B:B,'01_Journey_Master'!F:F)&" 2025"
+→ Returns: "Europe · Mar 2025"`,
+      use:"Column A. Also used in Exec Summary RAG list and all charts to label each departure."
+    },
+    {
+      col:"Col B", tab:"Journey P&L", name:"Product Type (badge)",
+      desc:"Pulls the product type from Journey Master using XLOOKUP, matching on journey name. This drives the badge color — River Cruise = blue, Land = gold, Land+Cruise = teal.",
+      code:`=XLOOKUP(A2, '01_Journey_Master'!B:B, '01_Journey_Master'!H:H)
+
+Excel example (cell B2):
+=XLOOKUP("Treasures of the Danube",'01_Journey_Master'!B:B,'01_Journey_Master'!H:H)
+→ Returns: "River Cruise"
+
+All 8 results:
+  AJ-2025-001 → River Cruise
+  AJ-2025-002 → Land
+  AJ-2025-003 → Land+Cruise
+  AJ-2025-004 → Land
+  AJ-2025-005 → River Cruise
+  AJ-2025-006 → Land
+  AJ-2025-007 → Land
+  AJ-2025-008 → Land`,
+      use:"Column B. Drives badge formatting. Also used in Overview pie chart to segment margin by product type."
+    },
+    {
+      col:"Col C", tab:"Journey P&L", name:"Pax (Actual / Target)",
+      desc:"Actual pax = COUNTIF counting confirmed booking rows in the Passenger Bookings sheet for this journey code. Target pax comes from Journey Master via XLOOKUP. Displayed as 22/24 format.",
+      code:`Actual pax — counts confirmed bookings from 04_Passenger_Bookings:
+=COUNTIF('04_Passenger_Bookings'!B:B, JourneyCode)
+
+Excel (cell C2):
+=COUNTIF('04_Passenger_Bookings'!B:B,"AJ-2025-001")
+→ Returns: 22
+
+Target pax from Journey Master:
+=XLOOKUP(A2,'01_Journey_Master'!B:B,'01_Journey_Master'!K:K)
+→ Returns: 24
+
+Display as "22/24":
+=COUNTIF('04_Passenger_Bookings'!B:B,JCode)&"/"&XLOOKUP(A2,JMaster[Name],JMaster[TargetPax])
+
+Occupancy rate (used in KPI cards):
+=ActualPax / TargetPax
+=22/24 = 91.7%`,
+      use:"Column C. Occupancy rate drives the portfolio KPI card (90.1%). Also used in Break-Even tab buffer calculation."
+    },
+    {
+      col:"Col D", tab:"Journey P&L", name:"Revenue",
+      desc:"Total actual revenue for each departure. Pulled from the Revenue Summary sheet using SUMIF on journey code. This is confirmed booking value — price per pax × actual pax, plus single supplements, minus early bird discounts.",
+      code:`=SUMIF('07_Revenue_Summary'!A:A, JourneyCode, '07_Revenue_Summary'!J:J)
+
+Excel (cell D2):
+=SUMIF('07_Revenue_Summary'!A:A,"AJ-2025-001",'07_Revenue_Summary'!J:J)
+→ Returns: $272,800
+
+Breakdown (Danube):
+  22 pax × $12,400 base price = $272,800
+
+Portfolio total (cell D10):
+=SUM(D2:D9) = $1,898,400
+
+Alternatively from Passenger Bookings:
+=SUMIF('04_Passenger_Bookings'!B:B, JourneyCode, '04_Passenger_Bookings'!O:O)
+→ Sums TotalCharged for all confirmed pax on this departure`,
+      use:"Column D. Denominator in every margin formula. Also drives Overview bar chart revenue bars."
+    },
+    {
+      col:"Col E", tab:"Journey P&L", name:"Budget Cost",
+      desc:"Total budgeted cost for each departure. Pulled from Budget Cost Detail using SUMIFS on journey code. This is the pre-departure planned cost before any actual invoices come in.",
+      code:`=SUMIFS('02_Budget_CostDetail'!K:K, '02_Budget_CostDetail'!A:A, JourneyCode)
+
+Excel (cell E2):
+=SUMIFS('02_Budget_CostDetail'!K:K,'02_Budget_CostDetail'!A:A,"AJ-2025-001")
+→ Returns: $208,000
+
+To get budget for a specific GL category:
+=SUMIFS('02_Budget_CostDetail'!K:K,
+        '02_Budget_CostDetail'!A:A, "AJ-2025-001",
+        '02_Budget_CostDetail'!D:D, "ACC-01")
+→ Returns hotel budget only: $34,000
+
+Portfolio total (cell E10):
+=SUM(E2:E9) = $1,422,000`,
+      use:"Column E. Used to calculate Budget Margin % and vs Plan. Source for Cost Variance tab budget bars."
+    },
+    {
+      col:"Col F", tab:"Journey P&L", name:"Actual Cost",
+      desc:"Total actual cost from supplier invoices. SUMIFS on the Actual Invoices sheet by journey code. This is what was actually paid — may differ from budget due to surcharges, FX movements, or contract changes.",
+      code:`=SUMIFS('05_Actual_Invoices'!K:K, '05_Actual_Invoices'!B:B, JourneyCode)
+
+Excel (cell F2):
+=SUMIFS('05_Actual_Invoices'!K:K,'05_Actual_Invoices'!B:B,"AJ-2025-001")
+→ Returns: $212,400
+
+To verify by GL category:
+=SUMIFS('05_Actual_Invoices'!K:K,
+        '05_Actual_Invoices'!B:B, "AJ-2025-001",
+        '05_Actual_Invoices'!G:G, "ACC-03")
+→ Returns cruise actual only: $72,000
+
+Portfolio total (cell F10):
+=SUM(F2:F9) = $1,437,500
+
+Cross-check: F2 should match sum of J[].cats values for that journey.`,
+      use:"Column F. Used in every margin and variance formula. Source for all Cost Control GL-level rows."
+    },
+    {
+      col:"Col G", tab:"Journey P&L", name:"$ Variance (Actual − Budget)",
+      desc:"Dollar difference between actual and budget cost. Positive = over budget (unfavorable, shown in red). Negative = under budget (favorable, shown in green). The simplest and most important variance formula.",
+      code:`= Actual Cost − Budget Cost
+
+Excel (cell G2):
+=F2-E2
+
+Results for all 8 departures:
+  Danube:   $212,400 − $208,000 = +$4,400   ● over budget
+  Japan:    $191,500 − $198,000 = −$6,500   ● under budget (favorable)
+  Dalmatia: $176,000 − $168,000 = +$8,000   ● over budget
+  Peru:     $159,200 − $162,000 = −$2,800   ● under budget (favorable)
+  Fjords:   $198,500 − $192,000 = +$6,500   ● over budget
+  Morocco:  $128,400 − $132,000 = −$3,600   ● under budget (favorable)
+  Bhutan:   $185,000 − $172,000 = +$13,000  ● over budget ⚠
+  Amalfi:   $186,500 − $190,000 = −$3,500   ● under budget (favorable)
+
+Portfolio total (cell G10):
+=SUM(G2:G9) = +$15,500 net over budget`,
+      use:"Column G. Drives Cost Variance tab bar charts and waterfall. Also used in the Audit Trail to quantify each rate change."
+    },
+    {
+      col:"Col H", tab:"Journey P&L", name:"Gross Margin %",
+      desc:"The core financial KPI for every departure. Revenue minus actual cost divided by revenue. What percentage of every dollar of revenue is kept after paying all costs. Format as percentage with 1 decimal place.",
+      code:`= (Revenue − Actual Cost) / Revenue
+
+Excel (cell H2):
+=(D2-F2)/D2
+→ Format as %, 1 decimal place
+
+Results for all 8 departures:
+  Danube:   ($272,800−$212,400) / $272,800 = 22.1%
+  Japan:    ($266,400−$191,500) / $266,400 = 28.1%  ← best
+  Dalmatia: ($224,000−$176,000) / $224,000 = 21.4%
+  Peru:     ($217,600−$159,200) / $217,600 = 26.8%
+  Fjords:   ($259,200−$198,500) / $259,200 = 23.4%
+  Morocco:  ($176,400−$128,400) / $176,400 = 27.2%
+  Bhutan:   ($226,800−$185,000) / $226,800 = 18.4%  ← worst
+  Amalfi:   ($255,200−$186,500) / $255,200 = 26.9%
+
+Portfolio (cell H10):
+=($1,898,400−$1,437,500)/$1,898,400 = 24.3%
+
+DAX equivalent:
+Gross Margin % = DIVIDE(SUM([Revenue])-SUM([ActualCost]),SUM([Revenue]),0)`,
+      use:"Column H. The primary KPI on every tab. Exec Summary, KPI cards, Overview chart line, Break-Even, Rolling Forecast all use this formula."
+    },
+    {
+      col:"Col I", tab:"Journey P&L", name:"vs Plan",
+      desc:"How many percentage points actual gross margin deviates from the budgeted gross margin. Negative = margin came in below plan. Positive = margin beat plan. This is the number that drives the RAG status in the next column.",
+      code:`= Actual Gross Margin % − Budget Gross Margin %
+= ((Revenue−Actual) / Revenue) − ((Revenue−Budget) / Revenue)
+= (Budget − Actual) / Revenue    ← simplified form
+
+Excel (cell I2):
+=(E2-F2)/D2
+→ Format as %, 1 decimal place
+
+Why this simplifies: the Revenue in both margin calculations cancels out,
+leaving only (Budget Cost − Actual Cost) / Revenue.
+
+Results for all 8 departures:
+  Danube:   ($208,000−$212,400) / $272,800 = −1.6%   ● Monitor
+  Japan:    ($198,000−$191,500) / $266,400 = +2.4%   ● On Track
+  Dalmatia: ($168,000−$176,000) / $224,000 = −3.6%   ● Review
+  Peru:     ($162,000−$159,200) / $217,600 = +1.3%   ● On Track
+  Fjords:   ($192,000−$198,500) / $259,200 = −2.5%   ● Review
+  Morocco:  ($132,000−$128,400) / $176,400 = +2.0%   ● On Track
+  Bhutan:   ($172,000−$185,000) / $226,800 = −5.7%   ● Review ⚠
+  Amalfi:   ($190,000−$186,500) / $255,200 = +1.4%   ● On Track
+
+Portfolio: ($1,422,000−$1,437,500)/$1,898,400 = −0.8%`,
+      use:"Column I. Feeds directly into the Status column RAG logic. Also drives the ΔPY and ΔPM bars in the Cost Control tab."
+    },
+    {
+      col:"Col J", tab:"Journey P&L", name:"Status (RAG Flag)",
+      desc:"Automated Red / Amber / Green status based on the vs Plan variance in column I. Uses nested IF logic with two thresholds: 0% for On Track, −2% for Monitor, below −2% triggers Review. This is the same logic used for the RAG dots on the Executive Summary.",
+      code:`=IF(I2>=0, "● On Track", IF(I2>=-0.02, "● Monitor", "● Review"))
+
+Excel (cell J2):
+=IF(I2>=0,"On Track",IF(I2>=-0.02,"Monitor","Review"))
+
+Thresholds:
+  ≥ 0%   → On Track  (green)  — at or ahead of plan
+  ≥ −2%  → Monitor   (amber)  — within 2 points of plan
+  < −2%  → Review    (red)    — more than 2 points behind plan
+
+Results:
+  Danube  −1.6% → Monitor   (within threshold)
+  Japan   +2.4% → On Track
+  Dalmatia −3.6% → Review   (exceeds −2% threshold)
+  Peru    +1.3% → On Track
+  Fjords  −2.5% → Review    (just over threshold)
+  Morocco +2.0% → On Track
+  Bhutan  −5.7% → Review    (critical — largest miss)
+  Amalfi  +1.4% → On Track
+
+Alternative using IFS function (Excel 2019+):
+=IFS(I2>=0,"On Track", I2>=-0.02,"Monitor", I2<-0.02,"Review")`,
+      use:"Column J. Drives all RAG dots across the entire dashboard — Exec Summary, Overview performance cards, and Cost Variance table."
+    },
+  ];
+
+  plFormulas.forEach(f=>addCard(f));
+
+  // ════════════════════════════════════════════
+  // SECTION 2 — JOURNEY COSTING
+  // ════════════════════════════════════════════
+  sectionHdr("Journey Costing — Pax-Scaling Formulas",
+    "How costs are calculated at any passenger level using FIXED / VARIABLE / SEMI logic from 02_Budget_CostDetail.");
+
+  const costFormulas=[
+    {
+      col:"FIXED", tab:"Journey Costing", name:"Fixed Cost at Any Pax",
+      desc:"Total stays the same regardless of passenger count — cruise charter, coach, tour director, overhead. Per-person cost changes because the same fixed total is divided by more or fewer people. This is why low occupancy destroys margin.",
+      code:`Total Cost = AmountUSD_Budget  (unchanged at any pax level)
+Per Person = AmountUSD_Budget / ActualPax
+
+Excel SUMIFS:
+=SUMIFS('02_Budget_CostDetail'!K:K,
+        '02_Budget_CostDetail'!A:A, C1,
+        '02_Budget_CostDetail'!D:D, "ACC-03",
+        '02_Budget_CostDetail'!M:M, "FIXED")
+
+Danube cruise charter ($72,000 fixed):
+  14 pax → $72,000 / 14 = $5,143 per person
+  20 pax → $72,000 / 20 = $3,600 per person
+  24 pax → $72,000 / 24 = $3,000 per person
+  Difference: $2,143/person from pax count alone`,
+      use:"Journey Costing tab — Cruise, Tour Director, Transport, Overhead rows."
+    },
+    {
+      col:"VARIABLE", tab:"Journey Costing", name:"Variable Cost at Any Pax",
+      desc:"Scales linearly with passengers. Rate per person stays constant. More passengers = higher total cost, but the per-person rate never changes.",
+      code:`Total Cost = RatePerUnit × ActualPax
+Per Person = RatePerUnit  (constant)
+
+Excel SUMIFS:
+=SUMIFS('02_Budget_CostDetail'!N:N,
+        '02_Budget_CostDetail'!A:A, C1,
+        '02_Budget_CostDetail'!D:D, "ACC-05",
+        '02_Budget_CostDetail'!M:M, "VARIABLE") * C6
+
+Danube guides ($750/person):
+  14 pax → $750 × 14 = $10,500
+  20 pax → $750 × 20 = $15,000
+  24 pax → $750 × 24 = $18,000
+  Per-person rate stays $750 throughout`,
+      use:"Journey Costing tab — Guides, Meals, Entrance Fees, Gratuities rows."
+    },
+    {
+      col:"SEMI", tab:"Journey Costing", name:"Semi-Fixed Cost (Hotels — Room-Based)",
+      desc:"Hotel costs scale by rooms, not by individual passengers. Two passengers share one room. CEILING rounds pax up to the nearest whole room — 21 pax still needs 11 rooms, same as 22 pax.",
+      code:`Rooms = CEILING(ActualPax / 2, 1)
+Total Cost = RatePerRoom × Rooms
+Per Person = (RatePerRoom × Rooms) / ActualPax
+
+Excel SUMIFS:
+=SUMIFS('02_Budget_CostDetail'!N:N,
+        '02_Budget_CostDetail'!A:A, C1,
+        '02_Budget_CostDetail'!D:D, "ACC-01",
+        '02_Budget_CostDetail'!M:M, "SEMI") * CEILING(C6/2,1)
+
+Danube hotels ($3,163/room):
+  20 pax → CEILING(20/2,1)=10 rooms × $3,163 = $31,630
+  21 pax → CEILING(21/2,1)=11 rooms × $3,163 = $34,793
+  22 pax → CEILING(22/2,1)=11 rooms × $3,163 = $34,793
+  24 pax → CEILING(24/2,1)=12 rooms × $3,163 = $37,956`,
+      use:"Journey Costing tab — Hotel Room Nights row. CEILING is the key function."
+    },
+    {
+      col:"Price", tab:"Journey Costing", name:"Selling Price from Target Margin",
+      desc:"Once total cost per person is known, divide by (1 minus target margin) to get the required selling price. This is the fundamental pricing formula for the entire business.",
+      code:`Selling Price = Cost Per Person / (1 − Target Margin)
+
+Excel:
+=TotalCostPerPax / (1 - TargetMargin)
+=TotalCost / ActualPax / (1 - C7)
+
+At 25% margin:
+  Cost/pax = $9,000 → Price = $9,000 / 0.75 = $12,000
+At 20% margin:
+  Cost/pax = $9,000 → Price = $9,000 / 0.80 = $11,250
+
+Verification:
+  ($12,000 − $9,000) / $12,000 = 25.0% ✓
+
+Single supplement:
+  =SellingPrice × 0.25`,
+      use:"Journey Costing tab — Recommended Selling Price and Single Supplement rows."
+    },
+  ];
+  costFormulas.forEach(f=>addCard(f));
+
+  // ════════════════════════════════════════════
+  // SECTION 3 — SUPPORTING FORMULAS
+  // ════════════════════════════════════════════
+  sectionHdr("Supporting Formulas — Lookup & Aggregation",
+    "XLOOKUP, SUMIFS, COUNTIF, and CEILING — the four Excel functions that power this entire model.");
+
+  const supportFormulas=[
+    {
+      col:"XLOOKUP", tab:"All tabs", name:"XLOOKUP — Pull any field from any table",
+      desc:"The modern replacement for VLOOKUP. Looks up a value in one column, returns a value from another column in the same row. Works in any direction, handles missing values gracefully, and doesn't require the return column to be to the right of the lookup column.",
+      code:`=XLOOKUP(lookup_value, lookup_array, return_array, [if_not_found])
+
+Journey name from code:
+=XLOOKUP("AJ-2025-001",'01_Journey_Master'!A:A,'01_Journey_Master'!B:B,"NOT FOUND")
+→ "Treasures of the Danube"
+
+Product type from name:
+=XLOOKUP(A2,'01_Journey_Master'!B:B,'01_Journey_Master'!H:H)
+→ "River Cruise"
+
+FX rate from currency code:
+=XLOOKUP("EUR",'05_FX_RateTable'!A:A,'05_FX_RateTable'!E:E)
+→ 1.10
+
+Supplier rate from rate table:
+=XLOOKUP(JourneyCode&SupplierID, RateTable[JCode]&RateTable[SupplierID], RateTable[Rate])`,
+      use:"Journey P&L columns A and B. Journey Costing rate lookups. FX conversion in Actual Invoices."
+    },
+    {
+      col:"SUMIFS", tab:"All tabs", name:"SUMIFS — Sum with multiple conditions",
+      desc:"Sums values that meet two or more criteria simultaneously. The workhorse of financial reporting — used to pull budget by journey and category, actual costs by journey and GL code, and revenue by departure.",
+      code:`=SUMIFS(sum_range, criteria_range1, criteria1, criteria_range2, criteria2, ...)
+
+Actual cost for one journey:
+=SUMIFS('05_Actual_Invoices'!K:K,'05_Actual_Invoices'!B:B,"AJ-2025-001")
+→ $212,400
+
+Actual cost by GL account:
+=SUMIFS('05_Actual_Invoices'!K:K,
+        '05_Actual_Invoices'!B:B,"AJ-2025-001",
+        '05_Actual_Invoices'!G:G,"ACC-01")
+→ $38,000  (hotels only)
+
+Budget by journey and cost type:
+=SUMIFS('02_Budget_CostDetail'!K:K,
+        '02_Budget_CostDetail'!A:A, JCode,
+        '02_Budget_CostDetail'!M:M, "FIXED")
+→ Total fixed costs for that departure`,
+      use:"Journey P&L columns E and F. Journey Costing model. Cost Variance detail table. Every GL-level row in Cost Control."
+    },
+    {
+      col:"COUNTIF", tab:"Journey P&L", name:"COUNTIF — Count confirmed bookings",
+      desc:"Counts the number of rows matching a single criterion. Used to count how many passenger booking rows belong to each departure — giving us the actual pax count.",
+      code:`=COUNTIF(range, criteria)
+
+Actual pax for Danube:
+=COUNTIF('04_Passenger_Bookings'!B:B,"AJ-2025-001")
+→ 22
+
+All 8 departures:
+  AJ-2025-001 → 22  (target 24, occ 91.7%)
+  AJ-2025-002 → 18  (target 20, occ 90.0%)
+  AJ-2025-003 → 20  (target 22, occ 90.9%)
+  AJ-2025-004 → 16  (target 18, occ 88.9%)
+  AJ-2025-005 → 24  (target 24, occ 100.0%)
+  AJ-2025-006 → 18  (target 20, occ 90.0%)
+  AJ-2025-007 → 14  (target 18, occ 77.8%)  ← lowest
+  AJ-2025-008 → 22  (target 24, occ 91.7%)
+
+Portfolio: 154 / 171 = 90.1% average occupancy`,
+      use:"Journey P&L column C. Also drives occupancy KPI card and Break-Even buffer calculations."
+    },
+    {
+      col:"CEILING", tab:"Journey Costing", name:"CEILING — Round up to nearest room",
+      desc:"Rounds a number up to the nearest multiple of significance. Used in hotel costing to convert passenger count to room count — always round up because you cannot book half a room.",
+      code:`=CEILING(number, significance)
+
+Room count from pax:
+=CEILING(ActualPax / 2, 1)
+
+Examples:
+  CEILING(20/2, 1) = CEILING(10.0, 1) = 10 rooms
+  CEILING(21/2, 1) = CEILING(10.5, 1) = 11 rooms  ← rounds up
+  CEILING(22/2, 1) = CEILING(11.0, 1) = 11 rooms
+  CEILING(23/2, 1) = CEILING(11.5, 1) = 12 rooms  ← rounds up
+
+Key insight: 21 and 22 pax cost the same for hotels.
+23 pax triggers an extra room — costs jump.
+
+Full hotel formula:
+=SUMIFS(Budget[RatePerRoom],Budget[JCode],C1,Budget[GL],"ACC-01",Budget[Type],"SEMI")
+ * CEILING(C6/2,1)`,
+      use:"Journey Costing tab — Hotel Room Nights row. Critical for accurate costing at any occupancy level."
+    },
+    {
+      col:"IF/IFS", tab:"Journey P&L", name:"Nested IF / IFS — RAG status and variance flags",
+      desc:"IF tests a condition and returns one value if true, another if false. Nested IFs evaluate multiple conditions in sequence. IFS (Excel 2019+) is cleaner for three or more conditions.",
+      code:`RAG status from vs Plan:
+=IF(I2>=0,"On Track",IF(I2>=-0.02,"Monitor","Review"))
+
+IFS version (cleaner):
+=IFS(I2>=0,"On Track", I2>=-0.02,"Monitor", TRUE,"Review")
+
+Variance flag from % variance:
+=IF(ABS(O5/N5)>0.1,"REVIEW",IF(ABS(O5/N5)>0.05,"MONITOR","OK"))
+
+Budget margin vs actual (for conditional formatting):
+=IF(H2<I2-0.02,"red",IF(H2<I2,"amber","green"))
+
+Occupancy alert:
+=IF(C2/D2<0.8,"⚠ Below 80%",IF(C2/D2<0.9,"Monitor","✓ On Track"))
+
+Breakeven safety check:
+=IF(C2>=BevenPax,"✓ ABOVE BREAKEVEN","⚠ BELOW BREAKEVEN")`,
+      use:"Journey P&L column J. Cost Variance flag column. Exec Summary RAG dots. Any cell needing conditional logic."
+    },
+  ];
+  supportFormulas.forEach(f=>addCard(f));
+
+  // ════════════════════════════════════════════
+  // SECTION 4 — BREAK-EVEN & PRICING
+  // ════════════════════════════════════════════
+  sectionHdr("Break-Even & Pricing Formulas",
+    "The math behind the Break-Even tab and the selling price calculation in Journey Costing.");
+
+  const beFormulas=[
+    {
+      col:"BE Pax", tab:"Break-Even", name:"Break-Even Passenger Count",
+      desc:"The minimum number of passengers needed for a departure to cover all costs. Calculated by dividing fixed costs by the contribution margin per passenger (selling price minus variable cost per pax).",
+      code:`Break-Even Pax = Fixed Costs / (Selling Price − Variable Cost Per Pax)
+
+Excel:
+=FixedCosts / (SellingPricePerPax - VariableCostPerPax)
+
+DAX:
+DIVIDE([FixedCosts],[Price]-[VarCostPerPax],0)
+
+All 8 departures (break-even vs actual pax — buffer):
+  Danube:    BE=17, Actual=22 → +5 buffer  ✓
+  Japan:     BE=14, Actual=18 → +4 buffer  ✓
+  Dalmatia:  BE=16, Actual=20 → +4 buffer  ✓
+  Peru:      BE=13, Actual=16 → +3 buffer  ✓
+  Fjords:    BE=18, Actual=24 → +6 buffer  ✓
+  Morocco:   BE=14, Actual=18 → +4 buffer  ✓
+  Bhutan:    BE=13, Actual=14 → +1 buffer  ⚠ dangerously thin
+  Amalfi:    BE=17, Actual=22 → +5 buffer  ✓`,
+      use:"Break-Even tab — bar chart and table. Bhutan's +1 buffer is the key risk story for the CFO conversation."
+    },
+  ];
+  beFormulas.forEach(f=>addCard(f));
+}
+
+
+renderDBJM();
+renderDBBudget();
+renderDBActuals();
+renderDBRevenue();
+renderDBFX();
+renderDBAudit();
+renderDBFormulas();
+</script>
+</body>
+</html>
